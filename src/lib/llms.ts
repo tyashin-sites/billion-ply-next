@@ -1,6 +1,7 @@
 import { siteConfig, FULL_ADDRESS } from '@/config/site';
 import { SITE_URL } from '@/lib/seo';
 import { getSiteRoutes } from '@/lib/site-routes';
+import { guideFullLines, guideLines, type BlogGuide } from '@/lib/blog-guides';
 import { ABOUT_LOCATION, COMPANY_ONE_LINE, COMPANY_SHORT, CONTACT_LOCATION, HOME, PAGE_COPY, PRODUCT_ANSWERS } from '@/data/seo-content';
 
 const url = (path: string) => `${SITE_URL}${path === '/' ? '' : path}`;
@@ -30,21 +31,22 @@ function pageLines(): string[] {
     });
 }
 
-/** /llms.txt */
-export function llmsTxt(): string {
+/** /llms.txt. `guides` are the published blog posts (platform-owned). */
+export function llmsTxt(guides: BlogGuide[] = []): string {
   return [
     ...header(),
     '## Pages',
     ...pageLines(),
     '',
+    ...guideLines(guides, SITE_URL),
     '## More',
     `- [Full text: short answers and FAQs](${url('/llms-full.txt')})`,
     '',
   ].join('\n');
 }
 
-/** /llms-full.txt: every page's short answer and FAQ, as plain text. */
-export function llmsFullTxt(): string {
+/** /llms-full.txt: every page's short answer and FAQ, then every blog guide's, as plain text. */
+export function llmsFullTxt(guides: BlogGuide[] = []): string {
   const out = [...header()];
   out.push('## Home', '', `### ${HOME.answerHeading}`, '', HOME.answer, '');
   for (const f of HOME.faqs) out.push(`**${f.q}**`, f.a, '');
@@ -75,5 +77,6 @@ export function llmsFullTxt(): string {
     }
     for (const f of a.faqs) out.push(`**${f.q}**`, f.a, '');
   }
+  out.push(...guideFullLines(guides, SITE_URL));
   return out.join('\n');
 }
