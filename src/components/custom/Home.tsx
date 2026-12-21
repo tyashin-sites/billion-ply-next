@@ -77,7 +77,6 @@ export function Audiences() {
             <p className="text-muted mt-3">Join 1000+ dealers across India. Tell us about your firm and the brands you carry.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/become-a-dealer" className="btn btn-primary">Become a dealer</Link>
-              <Link href="/dealers" className="btn btn-ghost">Find a dealer</Link>
             </div>
           </div>
         </div>

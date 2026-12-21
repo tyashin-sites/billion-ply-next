@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { legacyRedirects, redirectRules } from '../src/config/legacy-redirects.ts';
+import { legacyRedirects, parkedRedirects, redirectRules } from '../src/config/legacy-redirects.ts';
 
 // Every URL on the old WordPress site (crawled 2026-11-23).
 const OLD = [
@@ -64,5 +64,32 @@ test('billionveneers.com: every rule is host-gated and points at www.billionply.
   // Host rules come before the catch-all of this site, and only billionply rules lack `has`.
   const all = redirectRules();
   assert.ok(all.findIndex((r) => r.source === '/:path*') < all.findIndex((r) => r.source === '/:path+/'));
-  for (const to of Object.values(oldDomainRedirects)) assert.ok(NEW_PAGES.has(to) || ['/certifications', '/dealers', '/products'].includes(to), to);
+  for (const to of Object.values(oldDomainRedirects)) assert.ok(NEW_PAGES.has(to) || ['/certifications', '/products'].includes(to), to);
+});
+
+test('/dealers is parked with a temporary redirect to /contact (issue 100)', () => {
+  assert.equal(parkedRedirects['/dealers'], '/contact');
+  const rules = redirectRules();
+  for (const src of ['/dealers', '/dealers/']) {
+    const r = rules.find((x) => x.source === src && !x.has);
+    assert.ok(r, src);
+    assert.equal(r.statusCode, 302);
+    assert.equal(r.destination, '/contact');
+  }
+  assert.equal(rules.find((r) => r.source === '/dealers.html').destination, 'https://www.billionply.com/contact');
+});
+
+test('no page links to the parked /dealers page or says "Find a dealer"', async () => {
+  const { readdirSync, readFileSync, statSync } = await import('node:fs');
+  const walk = (d) => readdirSync(d).flatMap((f) => {
+    const p = `${d}/${f}`;
+    return statSync(p).isDirectory() ? walk(p) : [p];
+  });
+  const root = new URL('../src', import.meta.url).pathname;
+  for (const f of walk(root)) {
+    if (!/\.(tsx?|json)$/.test(f) || f.includes('/app/dealers/') || f.endsWith('/config/legacy-redirects.ts')) continue;
+    const s = readFileSync(f, 'utf8');
+    assert.ok(!/href=["'{`]*\/dealers["'`}]|"href": "\/dealers"/.test(s), `${f} links to /dealers`);
+    assert.ok(!/Find a dealer/.test(s) || f.endsWith('/data/seo-content.ts'), `${f} says Find a dealer`);
+  }
 });

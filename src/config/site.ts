@@ -59,10 +59,6 @@ export const siteConfig: SiteConfig = {
       "href": "/product-guide"
     },
     {
-      "label": "Find a dealer",
-      "href": "/dealers"
-    },
-    {
       "label": "About",
       "href": "/about"
     },
