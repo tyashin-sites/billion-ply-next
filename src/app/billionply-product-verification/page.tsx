@@ -75,7 +75,7 @@ export default function Page() {
             </p>
             <p className="mt-6 flex flex-wrap gap-3">
               <Link href="/products" className="btn btn-primary">See the range</Link>
-              <Link href="/dealers" className="btn btn-ghost">Find a dealer</Link>
+              <Link href="/contact" className="btn btn-ghost">Contact us</Link>
             </p>
           </div>
         </div>

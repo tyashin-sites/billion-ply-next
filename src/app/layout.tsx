@@ -99,10 +99,6 @@ const FOOTER = {
           "href": "/sample-request"
         },
         {
-          "label": "Find a dealer",
-          "href": "/dealers"
-        },
-        {
           "label": "Become a dealer",
           "href": "/become-a-dealer"
         }

@@ -47,16 +47,26 @@ export const oldDomainRedirects: Record<string, string> = {
   '/aboutus.html': '/about',
   '/certifications.html': '/certifications',
   '/contacts.html': '/contact',
-  '/dealers.html': '/dealers',
+  // /dealers is parked (302 to /contact) until the client sends a dealer list.
+  '/dealers.html': '/contact',
   '/veneers.html': '/products/decorative-veneer',
   '/prductsalb.html': '/products',
   '/productsalb3.html': '/products',
 };
 
+/**
+ * Pages parked with a TEMPORARY redirect (302), so they can come back later
+ * without search engines having dropped them for good. /dealers waits for the
+ * client's dealer list (issue 100); the locator code and dealers.json stay.
+ */
+export const parkedRedirects: Record<string, string> = {
+  '/dealers': '/contact',
+};
+
 export interface RedirectRule {
   source: string;
   destination: string;
-  statusCode: 301;
+  statusCode: 301 | 302;
   has?: { type: 'host'; value: string }[];
 }
 
@@ -74,6 +84,10 @@ export function redirectRules(): RedirectRule[] {
     rules.push({ source: from, destination: `${NEW_ORIGIN}${to === '/' ? '/' : to}`, statusCode: 301, has });
   }
   rules.push({ source: '/:path*', destination: `${NEW_ORIGIN}/`, statusCode: 301, has });
+  for (const [from, to] of Object.entries(parkedRedirects)) {
+    rules.push({ source: from, destination: to, statusCode: 302 });
+    rules.push({ source: `${from}/`, destination: to, statusCode: 302 });
+  }
   for (const [from, to] of Object.entries(legacyRedirects)) {
     rules.push({ source: from, destination: to, statusCode: 301 });
     rules.push({ source: `${from}/`, destination: to, statusCode: 301 });

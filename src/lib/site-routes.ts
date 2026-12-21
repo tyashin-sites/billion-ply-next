@@ -30,7 +30,6 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/compare", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/product-guide", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/catalogues", priority: 0.6, changeFrequency: 'monthly' },
-  { path: "/dealers", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/become-a-dealer", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/sample-request", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/about", priority: 0.8, changeFrequency: 'monthly' },

@@ -572,7 +572,7 @@ export const HOME = {
     { q: 'Which plywood is best for a kitchen or bathroom?', a: 'Marine plywood. Billionply marine plywood is bonded with boiling water-proof (BWP) resin and made to IS 710, so it suits kitchens, bathrooms and coastal areas.' },
     { q: 'What is the difference between marine and commercial plywood?', a: 'Billionply marine plywood is made to IS 710 for places with water and constant moisture. Commercial plywood is the everyday choice for furniture and interiors, and comes in MR (moisture-resistant) and BWP (boiling water-proof) grades.' },
     { q: 'Should I choose natural veneer or recon veneer?', a: 'Choose natural veneer when you want a grain that is different on every sheet. Choose recon veneer when many sheets need to match.' },
-    { q: 'Where can I buy Billionply products in India?', a: "Through Billionply's network of 1000+ dealers. Use Find a dealer, or message us on WhatsApp and we will connect you with one." },
+    { q: 'Where can I buy Billionply products in India?', a: "Through Billionply's network of 1000+ dealers. Message us on WhatsApp or send an enquiry, and our team will connect you with a dealer." },
   ] as Faq[],
 };
 
