@@ -15,14 +15,14 @@ export interface SiteRoute {
 }
 
 const STATIC_ROUTES: SiteRoute[] = [
-  { path: "/", priority: 1.0, changeFrequency: 'weekly' },
+  { path: "/", priority: 1.0, changeFrequency: 'weekly', lastModified: '2026-12-21' },
   { path: "/products", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/products/decorative-veneer", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/products/natural-veneer", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-11-25' },
   { path: "/products/teak-veneer", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-11-25' },
   { path: "/products/recon-veneer", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-11-25' },
-  { path: "/products/marine-plywood", priority: 0.6, changeFrequency: 'monthly' },
-  { path: "/products/commercial-plywood", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-11-25' },
+  { path: "/products/marine-plywood", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-12-21' },
+  { path: "/products/commercial-plywood", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: "/products/block-board", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/products/prelam-plywood", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/products/flexible-plywood", priority: 0.6, changeFrequency: 'monthly' },
@@ -32,11 +32,11 @@ const STATIC_ROUTES: SiteRoute[] = [
   { path: "/catalogues", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/become-a-dealer", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/sample-request", priority: 0.6, changeFrequency: 'monthly' },
-  { path: "/about", priority: 0.8, changeFrequency: 'monthly' },
+  { path: "/about", priority: 0.8, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: "/certifications", priority: 0.6, changeFrequency: 'monthly' },
   { path: "/projects", priority: 0.8, changeFrequency: 'monthly' },
   { path: "/events", priority: 0.6, changeFrequency: 'monthly' },
-  { path: "/contact", priority: 0.6, changeFrequency: 'monthly' },
+  { path: "/contact", priority: 0.6, changeFrequency: 'monthly', lastModified: '2026-12-21' },
   { path: "/privacy", priority: 0.2, changeFrequency: 'yearly' },
   { path: "/terms", priority: 0.2, changeFrequency: 'yearly' },
 ];

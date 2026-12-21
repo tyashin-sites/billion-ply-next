@@ -8,7 +8,7 @@ import { derive, type SiteConfig, type Cta } from '@/lib/site-config';
 export const siteConfig: SiteConfig = {
   "name": "Billionply",
   "shortName": "Billionply",
-  "tagline": "Innovative Wood Solutions for Interiors and Furniture",
+  "tagline": "Infusing nature into interiors",
   "description": "Billionply makes decorative veneers (teak and non-teak), recon veneers, marine and commercial plywood, block board, prelam and flexible plywood, and flush doors in Bahadurgarh, Haryana, India.",
   "domain": "www.billionply.com",
   "locale": "en_US",

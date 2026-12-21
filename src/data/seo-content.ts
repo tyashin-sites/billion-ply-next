@@ -20,9 +20,9 @@ export interface PageCopy {
 
 export const PAGE_COPY: Record<string, PageCopy> = {
   '/': {
-    title: 'Decorative Veneers, Plywood & Flush Doors | Billionply',
+    title: 'Decorative Veneer & Plywood Manufacturer | Billionply',
     description:
-      'Billionply makes decorative, natural, teak and recon veneers, marine and commercial plywood, block board and flush doors. 1000+ dealers across India.',
+      'Billionply is a plywood and veneer manufacturer in Haryana, near Delhi: teak, natural and recon veneers, marine and commercial plywood, flush doors.',
     h1: 'Decorative veneers, plywood and flush doors',
   },
   '/products': {
@@ -134,9 +134,9 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     h1: 'Standards and certifications',
   },
   '/about': {
-    title: 'About Billionply: Plywood & Veneer Since 1997',
+    title: 'Plywood & Veneer Manufacturer Since 1997 | Billionply',
     description:
-      'Billionply, from Jai Shiv Plywood Pvt. Ltd., makes plywood, veneers and flush doors. Meet the team and see what three generations have built.',
+      'Billionply, from Jai Shiv Plywood Pvt. Ltd., is a plywood, veneer and flush door manufacturer in Bahadurgarh, Haryana. Meet the family behind it.',
     h1: 'Plywood and veneer expertise, built over three generations',
   },
   '/projects': {
@@ -152,9 +152,9 @@ export const PAGE_COPY: Record<string, PageCopy> = {
     h1: 'Billionply events and exhibitions',
   },
   '/contact': {
-    title: 'Contact Billionply: Veneer, Plywood & Doors',
+    title: 'Contact Billionply: Plywood Manufacturer near Delhi',
     description:
-      'Contact Billionply for veneers, plywood, block board and flush doors. Call +91 83444 44635, message us on WhatsApp or send an enquiry.',
+      'Contact Billionply in Bahadurgarh, Haryana, on the Delhi-Rohtak Road. Call +91 83444 44635, message us on WhatsApp or send an enquiry.',
     h1: 'Contact Billionply',
   },
 };
@@ -167,10 +167,10 @@ export function pageCopy(path: string): PageCopy {
 
 /** Section 6: company description for LLMs and schema. */
 export const COMPANY_ONE_LINE =
-  'Billionply makes decorative veneers (teak and non-teak), recon veneers, marine and commercial plywood, block board, prelam and flexible plywood, and flush doors in Bahadurgarh, Haryana, India.';
+  'Billionply is a plywood, veneer and flush door manufacturer in Bahadurgarh, Haryana, next to Delhi: decorative veneers (teak and non-teak), recon veneers, marine and commercial plywood, block board, prelam and flexible plywood, and flush doors.';
 
 export const COMPANY_SHORT =
-  'Billionply is a plywood, veneer and door brand of Jai Shiv Plywood Pvt. Ltd., based in Bahadurgarh, Haryana, India. Its range covers decorative veneers (natural, teak, non-teak and recon), marine plywood made to IS 710, commercial plywood in MR and BWP grades (6 to 25 mm), block board made to IS 1659 (16 to 25 mm), prelam plywood, flexible plywood and flush doors (30 to 35 mm). Decorative veneer is made to IS 1328. The company is ISO 9001:2015 certified, has been in the industry since 1997, and works with 1000+ dealers across India.';
+  'Billionply is a plywood, veneer and flush door manufacturer, a brand of Jai Shiv Plywood Pvt. Ltd., based in Bahadurgarh, Haryana, next to Delhi. Its range covers decorative veneers (natural, teak, non-teak and recon), marine plywood made to IS 710, commercial plywood in MR and BWP grades (6 to 25 mm), block board made to IS 1659 (16 to 25 mm), prelam plywood, flexible plywood and flush doors (30 to 35 mm). Decorative veneer is made to IS 1328. The company is ISO 9001:2015 certified, has been in the industry since 1997, and works with 1000+ dealers across India.';
 
 /** The user's target keywords, for Organization `knowsAbout`. */
 export const KNOWS_ABOUT = [
@@ -360,7 +360,14 @@ export const PRODUCT_ANSWERS: Record<string, ProductAnswer> = {
   'marine-plywood': {
     shortAnswer:
       'Marine plywood is plywood made for wet conditions. Billionply marine plywood uses high-quality hardwood bonded with boiling water-proof (BWP) grade resin, and is made to IS 710. It resists water, warping, delamination and fungal attack.',
-    sections: [MARINE_VS_COMMERCIAL],
+    sections: [
+      MARINE_VS_COMMERCIAL,
+      {
+        kind: 'text',
+        heading: 'Is marine plywood waterproof plywood?',
+        text: 'People often search for "waterproof plywood" when they need a board for a kitchen or bathroom. The grade to ask for is BWP, which stands for boiling water-proof. It describes the bond between the layers. Billionply marine plywood uses BWP grade resin and is made to IS 710. Seal all cut edges and fittings as well, because water usually enters through an exposed edge.',
+      },
+    ],
     faqs: [
       { q: 'What is IS 710?', a: 'IS 710 is the Indian Standard for marine plywood.' },
       { q: 'What does BWP mean?', a: 'Boiling water-proof. It describes the resin used to bond the layers.' },
@@ -406,6 +413,7 @@ export const PRODUCT_ANSWERS: Record<string, ProductAnswer> = {
       { q: 'What is the difference between MR and BWP plywood?', a: 'MR means moisture-resistant and suits dry interiors. BWP means boiling water-proof and suits places where moisture is likely.' },
       { q: 'What thicknesses does Billionply commercial plywood come in?', a: '6, 8, 12, 16, 18 and 25 mm, in both MR and BWP grades.' },
       { q: 'What sizes are available?', a: 'From 8 ft x 4 ft to 10 ft x 4 ft.' },
+      { q: 'Do you make 18 mm commercial plywood?', a: 'Yes. 18 mm is available in MR and BWP grades, in sizes from 8 ft x 4 ft to 10 ft x 4 ft. We also make 6, 8, 12, 16 and 25 mm.' },
       { q: 'Is BWP commercial plywood the same as marine plywood?', a: 'Not necessarily. Marine plywood is made to IS 710. If your project asks for IS 710, choose Billionply marine plywood.' },
       { q: 'Which thickness is best for a wardrobe?', a: '16 mm or 18 mm is commonly used for wardrobe bodies and shutters, and 6 mm or 8 mm for backs.' },
       { q: 'Can decorative veneer be applied on commercial plywood?', a: 'Yes. Plywood is commonly used as a base for decorative veneer.' },
@@ -479,6 +487,11 @@ export interface RangePage {
    * schema or on cards).
    */
   heroFallback?: { src: string; alt: string };
+  /**
+   * A drawn graphic (never a photo) for range cards when the product has no
+   * photo of its own. Cards only: not the hero, not Product schema.
+   */
+  cardGraphic?: { src: string; alt: string };
   eyebrow?: string;
   intro?: string;
   cardLine: string;
@@ -519,6 +532,10 @@ export const RANGE_PAGES: RangePage[] = [
     name: 'Commercial Plywood',
     image: null,
     imageAlt: null,
+    cardGraphic: {
+      src: '/images/products/commercial-plywood-sheets.svg',
+      alt: 'Drawing of six stacked plywood sheets: 6, 8, 12, 16, 18 and 25 mm',
+    },
     heroFallback: { src: '/images/factory/factory-3.jpg', alt: 'Rows of plywood stock in the Billionply warehouse' },
     eyebrow: 'New in the Billionply range',
     intro:
@@ -545,7 +562,7 @@ export function getRangePage(slug: string): RangePage | undefined {
 
 /** Home page copy (section 2). */
 export const HOME = {
-  eyebrow: 'Plywood, veneers and doors since 1997',
+  eyebrow: 'Plywood and veneer manufacturer since 1997',
   text: 'From natural, teak and recon veneers to marine and commercial plywood, block board, prelam, flexible plywood and flush doors, Billionply has the surface and the board for your project. Choose from 400+ veneer species, with 10 ft sizes in selected products, and get help from a team with three generations of wood expertise.',
   categoryLinks: [
     { label: 'Decorative Veneers', href: '/products/decorative-veneer' },
@@ -561,9 +578,12 @@ export const HOME = {
   trustLine: ['400+ veneer species', '1000+ dealers across India', '500+ completed projects', 'IS 1328, IS 710 and IS 1659'],
   answerHeading: 'What does Billionply make?',
   answer:
-    'Billionply makes decorative veneers, plywood, block board and flush doors for homes, offices and commercial spaces. The range covers teak and non-teak natural veneers, recon veneers, marine plywood (IS 710), commercial plywood, block board (IS 1659), prelam plywood, flexible plywood and flush doors. Billionply is a brand of Jai Shiv Plywood Pvt. Ltd., based in Bahadurgarh, Haryana, and works with 1000+ dealers across India.',
+    'Billionply is a plywood, veneer and flush door manufacturer based in Bahadurgarh, Haryana, next to Delhi. The range covers teak and non-teak natural veneers, recon veneers, marine plywood (IS 710), commercial plywood, block board (IS 1659), prelam plywood, flexible plywood and flush doors for homes, offices and commercial spaces. Billionply is a brand of Jai Shiv Plywood Pvt. Ltd. and works with 1000+ dealers across India.',
   rangeHeading: 'One range for surfaces, boards and doors',
   expertiseHeading: 'Expertise in every layer',
+  /** Brand line (on the client's logo) and its supporting line (new; needs the client's OK). */
+  brandLine: 'Infusing nature into interiors',
+  brandSupport: 'Real wood for the surface. Strong boards for everything behind it.',
   expertise:
     'Billionply brings together species selection, pressing, sanding and finishing. 4 Quad Press technology adds strength, Italian sanders give a smooth surface, and products meet E1 grade with termite and borer protection. The company is ISO 9001:2015 certified. Behind it is a family business that has worked with plywood and veneer since 1997, now in its third generation.',
   faqs: [
@@ -572,6 +592,7 @@ export const HOME = {
     { q: 'Which plywood is best for a kitchen or bathroom?', a: 'Marine plywood. Billionply marine plywood is bonded with boiling water-proof (BWP) resin and made to IS 710, so it suits kitchens, bathrooms and coastal areas.' },
     { q: 'What is the difference between marine and commercial plywood?', a: 'Billionply marine plywood is made to IS 710 for places with water and constant moisture. Commercial plywood is the everyday choice for furniture and interiors, and comes in MR (moisture-resistant) and BWP (boiling water-proof) grades.' },
     { q: 'Should I choose natural veneer or recon veneer?', a: 'Choose natural veneer when you want a grain that is different on every sheet. Choose recon veneer when many sheets need to match.' },
+    { q: 'Where is Billionply based?', a: 'At Village Rohad, Bahadurgarh, Haryana, on the Delhi-Rohtak Road, next to Delhi.' },
     { q: 'Where can I buy Billionply products in India?', a: "Through Billionply's network of 1000+ dealers. Message us on WhatsApp or send an enquiry, and our team will connect you with a dealer." },
   ] as Faq[],
 };
@@ -657,3 +678,15 @@ export const CERTIFICATIONS_OPENING =
 /** About page opening (section 5). */
 export const ABOUT_OPENING =
   'Billionply makes decorative veneers, plywood, block board and flush doors for homes, offices and commercial spaces. Our work covers teak and non-teak veneers, recon veneers, marine and commercial plywood, prelam and flexible plywood. Three generations of the Chhabra family have built this expertise, in the industry since 1997.';
+
+/** Manufacturer and location wording (requester comment of 21 Dec 2026, part A). */
+export const ABOUT_LOCATION = {
+  heading: 'A plywood and veneer manufacturer in Haryana',
+  text: 'Billionply makes its products under Jai Shiv Plywood Pvt. Ltd. in Bahadurgarh, Haryana, on the Delhi-Rohtak Road. Being next to Delhi puts us close to the architects, interior designers, contractors and dealers of Delhi NCR, while our dealer network reaches customers across India.',
+};
+
+export const CONTACT_LOCATION = {
+  heading: 'Visit or call us near Delhi',
+  text: 'Our address is 32 K.M. Stone, Delhi-Rohtak Road, Village Rohad, Bahadurgarh, Haryana 124507. Planning to visit from Delhi, Gurugram, Rohtak or elsewhere in NCR? Please call +91 83444 44635 before you come, so our team can plan for your visit.',
+  phone: '+91 83444 44635',
+};

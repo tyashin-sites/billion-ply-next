@@ -18,7 +18,12 @@ export function rangeItem(slug: string) {
   const p = getProduct(slug);
   if (p) return { slug, name: p.name, image: p.image as string | null, imageAlt: p.imageAlt as string | null, cardLine: p.cardLine };
   const r = getRangePage(slug);
-  if (r) return { slug, name: r.name, image: r.image, imageAlt: r.imageAlt, cardLine: r.cardLine };
+  if (r) {
+    // No photo of its own: cards show the drawn graphic (issue 100), never another product's photo.
+    const image = r.image ?? r.cardGraphic?.src ?? null;
+    const imageAlt = r.image ? r.imageAlt : (r.cardGraphic?.alt ?? null);
+    return { slug, name: r.name, image, imageAlt, cardLine: r.cardLine };
+  }
   throw new Error(`Unknown product slug ${slug}`);
 }
 

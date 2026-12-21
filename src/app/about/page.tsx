@@ -1,6 +1,6 @@
 import { Timeline, Leadership } from '@/components/custom/Company';
 import { copyMetadata } from '@/lib/seo';
-import { ABOUT_OPENING, PAGE_COPY } from '@/data/seo-content';
+import { ABOUT_LOCATION, ABOUT_OPENING, HOME, PAGE_COPY } from '@/data/seo-content';
 import { Breadcrumbs, CtaBand, Features, JsonLd, Stats, Story } from '@/components/kit';
 import type { CtaBandProps, FeaturesProps, StatsProps, StoryProps } from '@/components/kit';
 import { organizationLd, websiteLd, breadcrumbLd } from '@/lib/schema';
@@ -17,7 +17,14 @@ export default function Page() {
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
           <h1 className="tt-display reveal">{PAGE_COPY['/about'].h1}</h1>
-          <p className="lead mt-6">{ABOUT_OPENING}</p>
+          <p className="eyebrow mt-6">{HOME.brandLine}</p>
+          <p className="lead mt-3">{ABOUT_OPENING}</p>
+        </div>
+      </section>
+      <section className="section pb-0">
+        <div className="container-x max-w-3xl">
+          <h2 className="tt-2">{ABOUT_LOCATION.heading}</h2>
+          <p className="mt-5 text-[1.125rem] leading-relaxed">{ABOUT_LOCATION.text}</p>
         </div>
       </section>
       <Story {...({
