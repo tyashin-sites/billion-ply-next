@@ -40,9 +40,9 @@ export default function Page() {
       <GrainStrip />
       <Story {...({
         variant: 'split',
-        eyebrow: 'Since 1997',
+        eyebrow: HOME.brandLine,
         headline: HOME.expertiseHeading,
-        paragraphs: [HOME.expertise],
+        paragraphs: [HOME.brandSupport, HOME.expertise],
         image: {
           src: '/images/factory/factory-1.jpg',
           alt: 'Billionply warehouse with stacked boards',

@@ -36,6 +36,11 @@ test('commercial plywood: client-sheet grades and sizes, no IS number, no photo 
   assert.doesNotMatch(block.replace(/IS 710/g, ''), /IS \d{3,4}/);
   const range = seo.slice(seo.indexOf("slug: 'commercial-plywood',"));
   assert.match(range, /image: null/);
+  // Cards use a drawn SVG of the six thicknesses, never a photo.
+  assert.match(range, /cardGraphic: \{\n\s+src: '\/images\/products\/commercial-plywood-sheets\.svg'/);
+  const svg = readFileSync(new URL('../public/images/products/commercial-plywood-sheets.svg', import.meta.url), 'utf8');
+  for (const mm of [6, 8, 12, 16, 18, 25]) assert.match(svg, new RegExp(`>${mm} mm<`));
+  assert.doesNotMatch(svg, /<image/);
   assert.match(seo, /standard: null,\n\};/);
 });
 

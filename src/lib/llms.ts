@@ -1,7 +1,7 @@
 import { siteConfig, FULL_ADDRESS } from '@/config/site';
 import { SITE_URL } from '@/lib/seo';
 import { getSiteRoutes } from '@/lib/site-routes';
-import { COMPANY_ONE_LINE, COMPANY_SHORT, HOME, PAGE_COPY, PRODUCT_ANSWERS } from '@/data/seo-content';
+import { ABOUT_LOCATION, COMPANY_ONE_LINE, COMPANY_SHORT, CONTACT_LOCATION, HOME, PAGE_COPY, PRODUCT_ANSWERS } from '@/data/seo-content';
 
 const url = (path: string) => `${SITE_URL}${path === '/' ? '' : path}`;
 
@@ -48,6 +48,8 @@ export function llmsFullTxt(): string {
   const out = [...header()];
   out.push('## Home', '', `### ${HOME.answerHeading}`, '', HOME.answer, '');
   for (const f of HOME.faqs) out.push(`**${f.q}**`, f.a, '');
+  out.push(`## ${ABOUT_LOCATION.heading}`, '', ABOUT_LOCATION.text, '');
+  out.push(`## ${CONTACT_LOCATION.heading}`, '', CONTACT_LOCATION.text, '');
   for (const r of getSiteRoutes()) {
     const slug = r.path.startsWith('/products/') ? r.path.slice('/products/'.length) : null;
     const a = slug ? PRODUCT_ANSWERS[slug] : undefined;

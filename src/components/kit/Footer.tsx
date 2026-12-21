@@ -31,6 +31,9 @@ export async function Footer({ blurb, columns }: FooterProps) {
                 {siteConfig.name}
               </p>
             )}
+            {siteConfig.tagline ? (
+              <p className="text-accent-soft mt-3 font-heading text-lg italic">{siteConfig.tagline}</p>
+            ) : null}
             <p className="text-paper/75 mt-4 max-w-sm leading-relaxed">{blurb}</p>
             <ul className="mt-6 space-y-3 text-[15px]">
               {FULL_ADDRESS ? (
@@ -67,7 +70,8 @@ export async function Footer({ blurb, columns }: FooterProps) {
           </div>
           {columns.map((col) => (
             <div key={col.heading} className="lg:col-span-2">
-              <h2 className="eyebrow">{col.heading}</h2>
+              {/* Column titles are labels, not document headings (issue 100). */}
+              <p className="eyebrow">{col.heading}</p>
               <ul className="space-y-2.5 text-[15px]">
                 {col.links.map((l) => (
                   <li key={l.href + l.label}>
