@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { extractFaqs, guideFullLines, guideLines, htmlToText, toGuides, getBlogGuides } from '../src/lib/blog-guides.ts';
+import { extractFaqs, guideFullLines, guideLines, htmlToText, toGuides, getBlogGuides, wholeSentences, SUMMARY_OVERRIDES } from '../src/lib/blog-guides.ts';
 
 const SITE = 'https://www.billionply.com';
 const rows = [
@@ -95,4 +95,30 @@ test('both llms routes read the blog and revalidate instead of being build-froze
     assert.match(src, /export const revalidate = 300/, f);
     assert.doesNotMatch(src, /dynamic = 'force-static'/, f);
   }
+});
+
+test('summaries are never cut off mid-sentence', () => {
+  assert.equal(wholeSentences('One full sentence. Then it has become the go-to'), 'One full sentence.');
+  assert.equal(wholeSentences('Is it waterproof? Whether you’re working on furniture, wall'), 'Is it waterproof?');
+  assert.equal(wholeSentences('Use 18 mm. Both are real wood.'), 'Use 18 mm. Both are real wood.');
+  assert.equal(wholeSentences('Sizes up to 2.4 m are'), '');
+  assert.equal(wholeSentences('no full sentence here'), '');
+  assert.equal(wholeSentences('He said “yes.”'), 'He said “yes.”');
+  const [g] = toGuides([{ slug: 'x', title: 'X', excerpt: '<p>Done. Cut off mid</p>' }]);
+  assert.equal(g.excerpt, 'Done.');
+});
+
+test('the two older posts use the approved full-sentence summaries', () => {
+  const slugs = Object.keys(SUMMARY_OVERRIDES);
+  assert.deepEqual(slugs, [
+    'top-benefits-of-using-high-quality-plywood-for-interior-design',
+    'how-to-choose-the-right-plywood-for-your-interior-projects',
+  ]);
+  const g = toGuides(slugs.map((slug) => ({ slug, title: 'T', excerpt: 'Selecting the right plywood is crucial. Whether you’re working on furniture, wall' })));
+  for (const x of g) {
+    assert.equal(x.excerpt, SUMMARY_OVERRIDES[x.slug]);
+    assert.match(x.excerpt, /\.$/);
+    assert.doesNotMatch(x.excerpt, /15,000/);
+  }
+  assert.match(guideLines(g, SITE).join('\n'), /with tips on choosing the right grade\.\n/);
 });

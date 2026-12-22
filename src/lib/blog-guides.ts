@@ -66,6 +66,30 @@ export function extractFaqs(html: string): { q: string; a: string }[] {
   return [];
 }
 
+/**
+ * Summaries for posts whose stored excerpt is an auto-cut of the body (the two
+ * posts carried over from the old WordPress site). Wording approved on issue
+ * 100. A post not listed here uses its own excerpt.
+ */
+export const SUMMARY_OVERRIDES: Record<string, string> = {
+  'top-benefits-of-using-high-quality-plywood-for-interior-design':
+    'Why high-quality plywood suits interiors: durability, moisture and pest resistance, design freedom and value, with tips on choosing the right grade.',
+  'how-to-choose-the-right-plywood-for-your-interior-projects':
+    'How to choose plywood for interiors: the main types, from decorative veneer to marine plywood, and what to check, including certification, thickness and moisture resistance.',
+};
+
+/**
+ * Never show a summary cut off mid-sentence. An excerpt that does not end in
+ * sentence punctuation is trimmed back to its last full sentence; with no full
+ * sentence it is dropped, so the line shows the title and link only.
+ */
+export function wholeSentences(text: string): string {
+  const t = text.trim();
+  if (!t || /[.!?…]["'”’)\]]*$/.test(t)) return t;
+  const m = t.match(/^[\s\S]*[.!?]["'”’)\]]*(?=\s)/);
+  return m ? m[0].trim() : '';
+}
+
 interface ApiPost { slug?: unknown; title?: unknown; excerpt?: unknown; content?: unknown }
 
 /** API rows → guides. Rows without a slug or title are dropped. */
@@ -76,7 +100,9 @@ export function toGuides(rows: unknown): BlogGuide[] {
     .map((p) => ({
       slug: p.slug as string,
       title: htmlToText(p.title as string),
-      excerpt: typeof p.excerpt === 'string' ? htmlToText(p.excerpt) : '',
+      excerpt:
+        SUMMARY_OVERRIDES[p.slug as string] ??
+        (typeof p.excerpt === 'string' ? wholeSentences(htmlToText(p.excerpt)) : ''),
       faqs: typeof p.content === 'string' ? extractFaqs(p.content) : [],
     }));
 }
