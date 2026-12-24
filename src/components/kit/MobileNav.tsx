@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { CtaLink, type CtaProps } from './CtaLink';
 import { NavChildLink } from './NavChildLink';
 import type { NavItem } from '@/lib/site-config';
@@ -49,19 +48,19 @@ export function MobileNav({ nav, cta }: { nav: NavItem[]; cta: CtaProps | null }
       role="dialog"
       aria-modal="true"
       aria-label="Menu"
-      className="on-dark ink grain fixed inset-0 z-[70] overflow-y-auto lg:hidden"
+      className="on-dark ink fixed inset-0 z-[70] overflow-y-auto lg:hidden"
     >
       <div
         className="relative flex min-h-full flex-col px-5 pb-8"
         style={{ paddingBottom: 'calc(2rem + env(safe-area-inset-bottom))' }}
       >
         <div className="flex h-[72px] items-center justify-between">
-          <span className="font-heading text-lg font-medium tracking-tight">Menu</span>
+          <span className="font-heading text-lg font-medium">Menu</span>
           <button
             type="button"
             onClick={close}
             aria-label="Close menu"
-            className="border-paper/25 inline-flex h-11 w-11 items-center justify-center rounded-full border"
+            className="border-paper/40 inline-flex h-11 w-11 items-center justify-center rounded-sm border"
           >
             <span className="relative block h-3 w-5" aria-hidden>
               <span className="absolute left-0 top-1/2 h-px w-full rotate-45 bg-current" />
@@ -70,36 +69,28 @@ export function MobileNav({ nav, cta }: { nav: NavItem[]; cta: CtaProps | null }
           </button>
         </div>
         <nav aria-label="Primary" className="mt-4">
-          <ol className="divide-paper/10 border-paper/10 divide-y border-t">
+          <ul className="divide-paper/15 border-paper/15 divide-y border-t">
             {[{ label: 'Home', href: '/' }, ...nav].map((item, i) => (
               <li key={item.href}>
                 <Link
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={item.href}
                   onClick={close}
-                  className="group flex items-baseline gap-5 py-4 transition-[padding] duration-300 hover:pl-1"
+                  className="block py-4"
                 >
-                  <span className="tt-mono text-accent-soft w-7 shrink-0">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-heading flex-1 text-[1.75rem] font-medium leading-none tracking-tight">
+                  <span className="font-heading text-[1.625rem] font-medium leading-none">
                     {item.label}
                   </span>
-                  <ArrowUpRight
-                    className="text-accent-soft h-5 w-5 shrink-0 self-center"
-                    strokeWidth={1.75}
-                    aria-hidden
-                  />
                 </Link>
                 {item.children?.length ? (
-                  <ul className="grid gap-y-2 pb-4 pl-12">
+                  <ul className="grid gap-y-2 pb-4 pl-4">
                     {item.children.map((c) => (
                       <li key={`${c.href ?? ''}${c.label}`}>
                         <NavChildLink
                           item={c}
                           onClick={close}
                           className={`hover:text-paper ${c.depth ? 'text-paper/70 text-sm' : 'text-paper/85 text-[15px]'}`}
-                          labelClassName="text-accent-soft pt-1 text-xs font-semibold uppercase tracking-[0.12em]"
+                          labelClassName="text-paper/70 pt-1 text-sm font-semibold"
                         />
                       </li>
                     ))}
@@ -107,7 +98,7 @@ export function MobileNav({ nav, cta }: { nav: NavItem[]; cta: CtaProps | null }
                 ) : null}
               </li>
             ))}
-          </ol>
+          </ul>
         </nav>
         {cta ? (
           <div className="mt-8">
@@ -127,7 +118,7 @@ export function MobileNav({ nav, cta }: { nav: NavItem[]; cta: CtaProps | null }
         aria-expanded={open}
         aria-controls="mobile-nav-panel"
         aria-label="Open menu"
-        className="border-border text-foreground inline-flex h-11 w-11 items-center justify-center rounded-full border lg:hidden"
+        className="nav-toggle border-border text-foreground inline-flex h-11 w-11 items-center justify-center rounded-sm border lg:hidden"
       >
         <span className="relative block h-3 w-5" aria-hidden>
           <span className="absolute left-0 top-0 h-px w-full bg-current" />

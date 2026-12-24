@@ -1,26 +1,24 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
-import { Icon, type IconName } from './Icon';
 import { SectionHeading } from './SectionHeading';
 
 export interface FeatureItem {
   title: string;
   /** Optional: a row with nothing to add beyond its title shows the title only. */
   body?: string;
-  icon?: IconName;
-  /** Optional site route the card links to (e.g. a service page). */
+  /** Kept for callers; icons are no longer drawn as decoration. */
+  icon?: string;
+  /** Optional site route the item links to. */
   href?: string;
 }
 
 export interface FeaturesProps {
-  /** grid: icon cards · list: numbered rows · alternating: large rows with a media slot */
+  /** grid: titled paragraphs side by side · list: a plain list beside the heading */
   variant: 'grid' | 'list' | 'alternating';
   eyebrow?: string;
   headline: string;
   intro?: string;
   items: FeatureItem[];
   columns?: 2 | 3 | 4;
-  /** Render on the dark "ink" ground. */
   dark?: boolean;
 }
 
@@ -30,110 +28,56 @@ const COLS = {
   4: 'sm:grid-cols-2 lg:grid-cols-4',
 };
 
-export function Features({
-  variant,
-  eyebrow,
-  headline,
-  intro,
-  items,
-  columns = 3,
-  dark,
-}: FeaturesProps) {
+function Title({ it }: { it: FeatureItem }) {
+  return it.href ? (
+    <Link href={it.href} className="text-link">
+      {it.title}
+    </Link>
+  ) : (
+    <>{it.title}</>
+  );
+}
+
+/** No numbering, no icon tiles, no boxes: a heading with plain text beside it. */
+export function Features({ variant, headline, intro, items, columns = 3, dark }: FeaturesProps) {
+  const titlesOnly = items.every((it) => !it.body);
   return (
-    <section className={dark ? 'section on-dark ink grain' : 'section'}>
-      <div className="container-x relative">
-        <SectionHeading
-          eyebrow={eyebrow}
-          title={headline}
-          lead={intro}
-          center={variant === 'grid'}
-          className="max-w-3xl"
-        />
-
-        {variant === 'grid' ? (
-          <div className={`mt-14 grid gap-5 ${COLS[columns]}`} data-fx="stagger">
-            {items.map((it) => {
-              const inner = (
-                <>
-                  {it.icon ? (
-                    <span className="bg-primary/10 text-primary inline-flex h-11 w-11 items-center justify-center rounded-md">
-                      <Icon name={it.icon} className="h-5 w-5" strokeWidth={1.75} />
-                    </span>
-                  ) : null}
-                  <h3 className="tt-3 mt-5">{it.title}</h3>
-                  {it.body ? <p className="text-muted mt-2 text-[15.5px] leading-relaxed">{it.body}</p> : null}
-                  {it.href ? (
-                    <span className="text-primary mt-4 inline-flex items-center gap-1 text-sm font-semibold">
-                      Learn more <ArrowRight className="h-4 w-4" aria-hidden />
-                    </span>
-                  ) : null}
-                </>
-              );
-              return it.href ? (
-                <Link key={it.title} href={it.href} className="card block p-7">
-                  {inner}
-                </Link>
-              ) : (
-                <div key={it.title} className="card p-7">
-                  {inner}
+    <section className={dark ? 'section on-dark ink' : 'section'}>
+      <div className="container-x grid gap-6 lg:grid-cols-12 lg:gap-12">
+        <SectionHeading title={headline} lead={intro} className="lg:col-span-4" />
+        <div className="lg:col-span-8">
+          {variant === 'list' && titlesOnly ? (
+            <ul className="plain-list grid gap-x-10 text-[1.0625rem] sm:grid-cols-2">
+              {items.map((it) => (
+                <li key={it.title} className="!mt-0 py-1">
+                  <Title it={it} />
+                </li>
+              ))}
+            </ul>
+          ) : variant === 'list' ? (
+            <dl className="divide-border border-border divide-y border-t">
+              {items.map((it) => (
+                <div key={it.title} className="grid gap-2 py-5 md:grid-cols-3 md:gap-8">
+                  <dt className="tt-3">
+                    <Title it={it} />
+                  </dt>
+                  <dd className="text-muted md:col-span-2">{it.body}</dd>
                 </div>
-              );
-            })}
-          </div>
-        ) : null}
-
-        {variant === 'list' ? (
-          <ol className="divide-border border-border mt-12 divide-y border-t" data-fx="stagger">
-            {items.map((it, i) => (
-              <li key={it.title} className="grid gap-3 py-7 md:grid-cols-12 md:gap-8">
-                <span className="tt-mono text-primary md:col-span-1">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3 className="tt-3 md:col-span-4">
-                  {it.href ? (
-                    <Link href={it.href} className="underline-offset-4 hover:underline">
-                      {it.title}
-                    </Link>
-                  ) : (
-                    it.title
-                  )}
-                </h3>
-                {it.body ? <p className="text-muted text-[15.5px] leading-relaxed md:col-span-7">{it.body}</p> : null}
-              </li>
-            ))}
-          </ol>
-        ) : null}
-
-        {variant === 'alternating' ? (
-          <div className="mt-14 space-y-16">
-            {items.map((it, i) => (
-              <div
-                key={it.title}
-                className="grid items-center gap-8 lg:grid-cols-12"
-                data-fx="rise"
-              >
-                <div className={`lg:col-span-5 ${i % 2 ? 'lg:order-2' : ''}`}>
-                  <div className="placeholder aspect-[4/3]" aria-hidden />
+              ))}
+            </dl>
+          ) : (
+            <div className={`grid gap-x-10 gap-y-8 ${COLS[Math.min(columns, 3) as 2 | 3]}`}>
+              {items.map((it) => (
+                <div key={it.title} className="border-primary border-t-2 pt-4">
+                  <h3 className="tt-3">
+                    <Title it={it} />
+                  </h3>
+                  {it.body ? <p className="text-muted mt-2 leading-relaxed">{it.body}</p> : null}
                 </div>
-                <div className={`lg:col-span-7 ${i % 2 ? 'lg:order-1' : ''}`}>
-                  {it.icon ? (
-                    <Icon name={it.icon} className="text-primary h-6 w-6" strokeWidth={1.75} />
-                  ) : null}
-                  <h3 className="tt-2 mt-4">{it.title}</h3>
-                  {it.body ? <p className="lead mt-4">{it.body}</p> : null}
-                  {it.href ? (
-                    <Link
-                      href={it.href}
-                      className="text-primary mt-6 inline-flex items-center gap-1 font-semibold"
-                    >
-                      Learn more <ArrowRight className="h-4 w-4" aria-hidden />
-                    </Link>
-                  ) : null}
-                </div>
-              </div>
-            ))}
-          </div>
-        ) : null}
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

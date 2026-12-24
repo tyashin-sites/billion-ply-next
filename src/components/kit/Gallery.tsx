@@ -7,16 +7,15 @@ export interface GalleryProps {
   items: ImageBrief[];
 }
 
-export function Gallery({ eyebrow, headline, items }: GalleryProps) {
+export function Gallery({ headline, items }: GalleryProps) {
   return (
     <section className="section">
       <div className="container-x">
         {headline ? (
-          <SectionHeading eyebrow={eyebrow} title={headline} center className="max-w-2xl" />
+          <SectionHeading title={headline} />
         ) : null}
         <div
-          className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${headline ? 'mt-14' : ''}`}
-          data-fx="stagger"
+          className={`grid gap-4 sm:grid-cols-2 lg:grid-cols-3 ${headline ? 'mt-10' : ''}`}
         >
           {items.map((img, i) => (
             <Placeholder

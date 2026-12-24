@@ -4,22 +4,22 @@ import Link from 'next/link';
 import { SectionHeading } from '@/components/kit';
 import { EventLightboxGallery } from './EventLightboxGallery';
 
-/** About: the legacy timeline. The rule draws on scroll (kit data-fx="draw"). */
+/** About: the legacy timeline. The rule draws on scroll (kit). */
 export function Timeline() {
   return (
     <section className="section">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <SectionHeading eyebrow="Our legacy" title="From 1997 to today" />
+          <SectionHeading title="From 1997 to today" />
         </div>
-        <ol className="relative lg:col-span-8">
-          <span aria-hidden className="bg-border absolute left-[5px] top-2 h-[calc(100%-1rem)] w-px" />
+        <ol className="divide-border border-border divide-y border-t lg:col-span-8">
           {timeline.map((t) => (
-            <li key={t.title} className="relative pb-10 pl-10 last:pb-0" data-fx="rise">
-              <span aria-hidden className="bg-primary ring-background absolute left-0 top-2 h-3 w-3 rounded-full ring-4" />
-              {t.year ? <p className="eyebrow">{t.year}</p> : null}
-              <h3 className="tt-3">{t.title}</h3>
-              <p className="text-muted mt-1.5 max-w-xl">{t.text}</p>
+            <li key={t.title} className="grid gap-1 py-5 sm:grid-cols-[6rem_1fr] sm:gap-6">
+              <p className="font-semibold">{t.year ?? ''}</p>
+              <div>
+                <h3 className="tt-3">{t.title}</h3>
+                <p className="text-muted mt-1.5 max-w-xl">{t.text}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -32,13 +32,13 @@ export function Leadership() {
   return (
     <section className="section">
       <div className="container-x">
-        <SectionHeading eyebrow="Leadership" title="The team" lead="Our team brings together diverse talents, skills and experience." />
-        <ul className="mt-12 grid gap-6 sm:grid-cols-3" data-fx="stagger">
+        <SectionHeading title="The team" lead="Our team brings together diverse talents, skills and experience." />
+        <ul className="mt-12 grid gap-6 sm:grid-cols-3">
           {leadership.map((m) => (
-            <li key={m.name} className="card overflow-hidden">
+            <li key={m.name}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={m.image} alt={`${m.name}, ${m.role}`} width={300} height={225} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
-              <div className="p-6">
+              <img src={m.image} alt={`${m.name}, ${m.role}`} width={300} height={225} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-md object-cover object-top" />
+              <div className="pt-4">
                 <h3 className="tt-3">{m.name}</h3>
                 <p className="text-muted mt-1 text-sm">{m.role}</p>
               </div>
@@ -77,7 +77,7 @@ export function EventGallery() {
         <div key={e.slug} id={e.slug} className="scroll-mt-24">
           <section className="section pb-8">
             <div className="container-x">
-              <SectionHeading eyebrow="Event" title={e.name} lead={e.summary} />
+              <SectionHeading title={e.name} lead={e.summary} />
             </div>
           </section>
           <section className="section pt-0">
@@ -97,7 +97,7 @@ export function CaseStudies() {
   return (
     <section className="section">
       <div className="container-x">
-        <SectionHeading eyebrow="Case studies" title="Projects" />
+        <SectionHeading title="Projects" />
         <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {caseStudies.map((c) => (
             <li key={c.slug} className="card overflow-hidden">
@@ -124,8 +124,8 @@ export function Certifications() {
   return (
     <section className="section">
       <div className="container-x">
-        <SectionHeading eyebrow="Certifications and standards" title="ISO 9001:2015 and Indian Standards" />
-        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4" data-fx="stagger">
+        <SectionHeading title="ISO 9001:2015 and Indian Standards" />
+        <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <li className="card flex flex-col p-7">
             <p className="tt-2">ISO 9001:2015</p>
             <p className="text-muted mt-2 text-[15px]">Billionply is ISO 9001:2015 certified.</p>
@@ -135,7 +135,7 @@ export function Certifications() {
             return (
               <li key={p.slug} className="card flex flex-col p-7">
                 <p className="tt-2">{p.standard}</p>
-                <Link href={`/products/${p.slug}`} className="text-primary mt-2 font-semibold">{p.name}</Link>
+                <Link href={`/products/${p.slug}`} className="text-link mt-2">{p.name}</Link>
                 {lic?.licenceNumber ? <p className="mt-4 text-[15px]">Licence no. <strong>{lic.licenceNumber}</strong></p> : null}
                 {lic?.validUntil ? <p className="text-muted mt-1 text-sm">Valid until {lic.validUntil}</p> : null}
                 {lic?.image ? (
@@ -146,18 +146,17 @@ export function Certifications() {
             );
           })}
         </ul>
-        <h2 className="tt-2 mt-20">How we make it</h2>
+        <h2 className="tt-2 mt-14">How we make it</h2>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {manufacturing.map((m) => (
-            <li key={m.title} className="card p-6">
-              <span className="rule block w-10" aria-hidden />
-              <h3 className="tt-3 mt-5">{m.title}</h3>
+            <li key={m.title} className="border-primary border-t-2 pt-4">
+              <h3 className="tt-3">{m.title}</h3>
               <p className="text-muted mt-2 text-sm">{m.text}</p>
             </li>
           ))}
         </ul>
         <p className="text-muted mt-10 text-sm">
-          Need copies of certificates for a tender or specification? <Link href="/contact" className="text-primary underline underline-offset-4">Ask our team</Link>.
+          Need copies of certificates for a tender or specification? <Link href="/contact" className="text-link">Ask our team</Link>.
         </p>
       </div>
     </section>

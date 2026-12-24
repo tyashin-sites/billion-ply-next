@@ -482,14 +482,8 @@ export interface RangePage {
   image: string | null;
   imageAlt: string | null;
   /**
-   * A neutral photo for the page hero when the product has none of its own
-   * (never captioned or described as this product, not used in Product
-   * schema or on cards).
-   */
-  heroFallback?: { src: string; alt: string };
-  /**
-   * A drawn graphic (never a photo) for range cards when the product has no
-   * photo of its own. Cards only: not the hero, not Product schema.
+   * A drawn graphic (never a photo), shown beside the product's thickness
+   * table. Not the hero, not Product schema.
    */
   cardGraphic?: { src: string; alt: string };
   eyebrow?: string;
@@ -536,7 +530,6 @@ export const RANGE_PAGES: RangePage[] = [
       src: '/images/products/commercial-plywood-sheets.svg',
       alt: 'Drawing of six stacked plywood sheets: 6, 8, 12, 16, 18 and 25 mm',
     },
-    heroFallback: { src: '/images/factory/factory-3.jpg', alt: 'Rows of plywood stock in the Billionply warehouse' },
     eyebrow: 'New in the Billionply range',
     intro:
       'Commercial plywood is the board behind wardrobes, beds, partitions and panelling. Choose MR for dry rooms and BWP where moisture is likely, then pick the thickness for the job.',

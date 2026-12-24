@@ -89,5 +89,5 @@ test('/compare cells from the requester review (comment 20)', () => {
 
 test('answer-section tables scroll in their own box on phones (grid child min-w-0)', () => {
   const answers = readFileSync('src/components/custom/Answers.tsx', 'utf8');
-  assert.match(answers, /id=\{s\.id\} className="min-w-0 /);
+  assert.match(answers, /className="min-w-0 lg:col-span-8/);
 });

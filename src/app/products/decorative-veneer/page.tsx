@@ -1,4 +1,4 @@
-import { ProductActions, ProductHero, ProductSpec, RelatedProducts, VeneerRanges } from '@/components/custom/Product';
+import { ProductActions, ProductHero, ProductSpec, RelatedProducts, VeneerRanges, VeneersInUse } from '@/components/custom/Product';
 import { copyMetadata } from '@/lib/seo';
 import { AnswerSections, ProductFaq } from '@/components/custom/Answers';
 import { PAGE_COPY, PRODUCT_ANSWERS } from '@/data/seo-content';
@@ -54,6 +54,7 @@ export default function Page() {
           }
         ]
       } satisfies FeaturesProps)} />
+      <VeneersInUse />
       <ProductSpec slug="decorative-veneer" />
       <VeneerRanges />
       <AnswerSections slug="decorative-veneer" />

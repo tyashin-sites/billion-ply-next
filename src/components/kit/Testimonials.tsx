@@ -1,37 +1,68 @@
-import { Quote } from 'lucide-react';
+'use client';
+
+import { useRef, useState } from 'react';
 import { SectionHeading } from './SectionHeading';
 
 export interface TestimonialsProps {
   eyebrow?: string;
   headline?: string;
-  /** Real quotes the customer supplied, or clearly-labelled placeholders. */
+  /** Real quotes the customer supplied. */
   items: { quote: string; name: string; role?: string }[];
 }
 
-const COLS: Record<number, string> = {
-  1: 'md:grid-cols-1',
-  2: 'md:grid-cols-2',
-  3: 'md:grid-cols-3',
-};
-
-export function Testimonials({ eyebrow, headline, items }: TestimonialsProps) {
-  const cols = COLS[Math.min(Math.max(items.length, 1), 3)];
+/**
+ * One large quote at a time. The quotes sit in a sideways scroller (swipe,
+ * trackpad or the buttons), so every quote is real, reachable HTML and
+ * nothing is hidden. No quote-mark icons, no cards.
+ */
+export function Testimonials({ headline, items }: TestimonialsProps) {
+  const track = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const go = (n: number) => {
+    const el = track.current;
+    if (!el) return;
+    const i = Math.max(0, Math.min(items.length - 1, n));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollTo({ left: i * el.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+  };
   return (
-    <section className="section">
-      <div className="container-x">
-        {headline ? (
-          <SectionHeading eyebrow={eyebrow} title={headline} center className="max-w-2xl" />
-        ) : null}
-        <div className={`grid gap-5 ${cols} ${headline ? 'mt-14' : ''}`} data-fx="stagger">
+    <section className="section bg-surface">
+      <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          {headline ? <SectionHeading title={headline} /> : null}
+          {items.length > 1 ? (
+            <div className="mt-6 flex items-center gap-3">
+              <button type="button" className="btn btn-ghost" onClick={() => go(at - 1)} disabled={at === 0}>
+                Previous
+              </button>
+              <button type="button" className="btn btn-ghost" onClick={() => go(at + 1)} disabled={at === items.length - 1}>
+                Next
+              </button>
+              <span className="text-muted text-sm" aria-live="polite">
+                {at + 1} of {items.length}
+              </span>
+            </div>
+          ) : null}
+        </div>
+        <div
+          ref={track}
+          className="quote-track lg:col-span-8"
+          tabIndex={0}
+          role="group"
+          aria-label="Client feedback"
+          onScroll={(e) => {
+            const el = e.currentTarget;
+            setAt(Math.round(el.scrollLeft / Math.max(el.clientWidth, 1)));
+          }}
+        >
           {items.map((t) => (
-            <figure key={t.name + t.quote.slice(0, 12)} className="card flex flex-col p-7">
-              <Quote className="text-accent h-6 w-6" aria-hidden />
-              <blockquote className="mt-4 flex-1 text-[1.0625rem] leading-relaxed">
+            <figure key={t.name + t.quote.slice(0, 12)} className="m-0 pr-1">
+              <blockquote className="font-heading text-[1.375rem] leading-snug md:text-[1.75rem]">
                 “{t.quote}”
               </blockquote>
-              <figcaption className="mt-6 text-sm">
+              <figcaption className="mt-5">
                 <span className="font-semibold">{t.name}</span>
-                {t.role ? <span className="text-muted"> · {t.role}</span> : null}
+                {t.role ? <span className="text-muted">, {t.role}</span> : null}
               </figcaption>
             </figure>
           ))}

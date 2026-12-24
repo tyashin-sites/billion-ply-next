@@ -14,7 +14,7 @@ export default function Page() {
       <JsonLd nodes={[organizationLd("Organization"), websiteLd(), breadcrumbLd(CRUMBS)]} />
       <Breadcrumbs items={CRUMBS} />
       <Prose {...({
-        "eyebrow": "500+ completed projects",
+        "kicker": "500+ completed projects",
         "headline": "Billionply projects and gallery",
         "blocks": [
           {

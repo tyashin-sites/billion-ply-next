@@ -9,13 +9,15 @@ import { Breadcrumbs, CtaBand, Hero, JsonLd } from '@/components/kit';
 import { AnswerSections, ProductFaq } from './Answers';
 import { RelatedProducts } from './Product';
 import { TrackedLink } from './TrackedLink';
+import { PRODUCT_VIZ } from '@/data/viz';
+import { Viz } from './Viz';
 
 /**
  * The four keyword pages (natural, teak and recon veneer, commercial
  * plywood). Same order as the product pages: H1, short answer, actions,
  * marketing sections, FAQ, the range. Commercial plywood has no photo of its
- * own: its hero shows a neutral warehouse photo that is not described as
- * commercial plywood and is left out of its Product schema.
+ * own: its hero and thickness section show the supplied visualisations
+ * (labelled as such, and left out of its Product schema).
  */
 export function RangePageView({ slug, eyebrow }: { slug: string; eyebrow?: string }) {
   const r = getRangePage(slug);
@@ -29,7 +31,22 @@ export function RangePageView({ slug, eyebrow }: { slug: string; eyebrow?: strin
     { name: r.name, path },
   ];
   const cat = r.catalogue ? catalogues[r.catalogue] : undefined;
-  const heroImage = r.image && r.imageAlt ? { src: r.image, alt: r.imageAlt } : r.heroFallback;
+  const heroImage = r.image && r.imageAlt ? { src: r.image, alt: r.imageAlt } : undefined;
+  const viz = PRODUCT_VIZ[slug];
+  // Commercial plywood: the warehouse visualisation by the thickness
+  // section, with the drawn thickness graphic beside the table.
+  const media =
+    slug === 'commercial-plywood' && viz?.card && r.cardGraphic
+      ? {
+          'Thickness and sizes': {
+            above: <Viz name={viz.card} sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[21/9]" />,
+            beside: (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={r.cardGraphic.src} alt={r.cardGraphic.alt} width={900} height={630} loading="lazy" decoding="async" className="w-full rounded-md" />
+            ),
+          },
+        }
+      : undefined;
   return (
     <>
       <JsonLd
@@ -47,20 +64,17 @@ export function RangePageView({ slug, eyebrow }: { slug: string; eyebrow?: strin
         ]}
       />
       <Breadcrumbs items={crumbs} />
-      {heroImage ? (
-        <Hero
-          variant="split"
-          eyebrow={eyebrow ?? r.eyebrow}
-          headline={copy.h1}
-          answer={answer.shortAnswer}
-          sub={r.intro}
-          image={{ src: heroImage.src, alt: heroImage.alt, brief: heroImage.alt, aspect: 'landscape' }}
-        />
-      ) : (
-        <Hero variant="centered" eyebrow={eyebrow ?? r.eyebrow} headline={copy.h1} answer={answer.shortAnswer} sub={r.intro} />
-      )}
-      <section className="pb-4 pt-2">
-        <div className={`container-x flex flex-wrap gap-3 ${heroImage ? '' : 'justify-center'}`}>
+      <Hero
+        variant={heroImage ? 'split' : 'centered'}
+        eyebrow={eyebrow ?? r.eyebrow}
+        headline={copy.h1}
+        answer={answer.shortAnswer}
+        sub={r.intro}
+        image={heroImage ? { src: heroImage.src, alt: heroImage.alt, brief: heroImage.alt, aspect: 'landscape' } : undefined}
+        band={viz?.hero ? <Viz name={viz.hero} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[21/9]" /> : undefined}
+      />
+      <section className="pb-2 pt-6">
+        <div className="container-x flex flex-wrap gap-3">
           <Link href="/contact" className="btn btn-primary">Enquire about {r.name.toLowerCase()}</Link>
           <Link href="/sample-request" className="btn btn-ghost">Request a sample</Link>
           {cat ? (
@@ -75,7 +89,7 @@ export function RangePageView({ slug, eyebrow }: { slug: string; eyebrow?: strin
           ) : null}
         </div>
       </section>
-      <AnswerSections slug={slug} />
+      <AnswerSections slug={slug} media={media} />
       <ProductFaq slug={slug} />
       <RelatedProducts slug={slug} />
       <CtaBand
