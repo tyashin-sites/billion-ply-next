@@ -37,7 +37,7 @@ export default function Page() {
       <section className="section">
         <div className="container-x max-w-3xl text-center">
           <BadgeCheck className="text-primary mx-auto h-16 w-16" aria-hidden />
-          <p className="eyebrow eyebrow-center mt-6">Thank you for choosing Billionply</p>
+          <p className="kicker mt-6">Thank you for choosing Billionply</p>
           <h1 className="tt-1">Billionply Product Verification</h1>
           <p className="lead mx-auto mt-6">
             This product has been successfully verified as an original Billionply product. It reflects our commitment

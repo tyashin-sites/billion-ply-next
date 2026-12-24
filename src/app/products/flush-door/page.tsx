@@ -19,7 +19,14 @@ export default function Page() {
       <Breadcrumbs items={CRUMBS} />
       <ProductHero slug="flush-door" title="Flush Doors" eyebrow="Billionply Doors · MR and BWP" />
       <Story {...({
-        "variant": "stacked",
+        "variant": "split",
+        "image": {
+          "src": "/images/products/flush-door.jpg",
+          "alt": getProduct("flush-door")!.imageAlt,
+          "brief": getProduct("flush-door")!.imageAlt,
+          "aspect": "landscape"
+        },
+        "imageSide": "right",
         "headline": "What a flush door is",
         "paragraphs": [
           "Billionply flush doors are made with precision from high-quality materials for a solid, smooth surface that looks good and lasts.",
@@ -31,7 +38,7 @@ export default function Page() {
       <Features {...({
         "variant": "list",
         "eyebrow": "Where it is used",
-        "headline": "Where flush door is used",
+        "headline": "Where flush doors are used",
         "items": [
           {
             "title": "Homes"

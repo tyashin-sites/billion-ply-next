@@ -4,17 +4,46 @@
 
 **Voice:** Plain, warm and exact. Speaks to architects, designers and manufacturers. No hype.
 
-## Tokens
+## Tokens (restyle of 24 Dec 2026, issue 100)
 | Token | Value |
 |---|---|
-| Primary | #2F6B1E (text on it: #FFFFFF) |
-| Accent | #B07A45 |
-| Background / foreground | #F8F5EF / #14231B |
+| Primary and only accent | #2F6B1E (text on it: #FFFFFF) |
+| Background / surface | #FFFFFF / #F4F5F4 (light neutral grey) |
+| Text / muted / border | #14231B / #4E5953 / #DFE2E0 |
 | Ink (dark ground) | #14231B |
-| Headings | Fraunces |
-| Body | Manrope |
-| Radius | soft |
-| Motion | subtle |
+| Headings | Source Serif 4, Medium (one weight) |
+| Text | Libre Franklin |
+| Radius | 3 to 4 px, on buttons, tags, cards and images |
+| Motion | The home hero slides only. Nothing else animates in. |
+
+The brand kit's background, text and accent are not applied (it still holds the
+earlier cream and oak): `BrandKitStyle` passes on the primary colour only.
+
+## Banned (the user asked for the "AI-template look" to go)
+- Small spaced-out capital labels above headings, with or without a dash. A line
+  that carries information (a standard, a year, a count) is plain text (`.kicker`).
+- A label that repeats its heading ("What it is" / "What a flush door is").
+- 01, 02, 03 numbering on lists and groups.
+- Cream grounds, terracotta or oak accents, gradient fills, glows, grain, shadows, card outlines.
+- Pill buttons and pill tags; large rounded cards.
+- Scroll progress bar, fade-in on sections, hover lifts and button sheen. Text is visible at first paint.
+- Icons as decoration (quote marks, arrows on links, icon tiles). An icon stays only where it does a job (download, WhatsApp, contact rows in the footer).
+- The same centred intro plus three equal cards down the page. Sections are heading-left, content-right; rows; image bands; one large quote at a time.
+`tests/restyle.test.mjs` guards these.
+
+## Home hero
+Full-screen, one image at a time, text over a dark fade at bottom left, transparent
+menu on top (solid after scrolling and on every other page). Five slides, named tabs,
+about 7 s each, pause button; any click, swipe or key stops auto-play; no auto-play under
+reduced motion. Slide data: `HERO_SLIDES` in `src/data/viz.ts`. The page's one `h1`
+is the small line on slide 1.
+
+## Product visualisations
+The nine supplied renders are AI visualisations. They are drawn only through
+`<Viz>` (or the home hero), always with the "Product visualisation" note and alt text
+that says so. Never on Projects, never in Product schema, never called completed work,
+and no species or design is named on one. To swap a file: replace
+`assets-src/viz/<name>.webp` and run `node scripts/build-viz-images.mjs`.
 
 ## Archetype
 b2b-catalogue · Plywood and decorative veneer manufacturing

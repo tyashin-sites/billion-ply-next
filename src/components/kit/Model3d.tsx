@@ -74,8 +74,8 @@ export function Model3d(props: Model3dProps) {
     <section className="section">
       <div className="container-x">
         {eyebrow || headline || body ? (
-          <div className="mb-10 max-w-2xl" data-fx="rise">
-            {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          <div className="mb-10 max-w-2xl">
+            {eyebrow ? <p className="kicker">{eyebrow}</p> : null}
             {headline ? <h2 className="tt-2">{headline}</h2> : null}
             {body ? <p className="text-muted mt-5">{body}</p> : null}
           </div>

@@ -12,24 +12,20 @@ const COLS: Record<number, string> = {
   1: 'sm:grid-cols-1',
   2: 'sm:grid-cols-2',
   3: 'sm:grid-cols-3',
-  4: 'sm:grid-cols-2 lg:grid-cols-4',
+  4: 'grid-cols-2 lg:grid-cols-4',
 };
 
-export function Stats({ eyebrow, headline, items, dark }: StatsProps) {
+export function Stats({ headline, items, dark }: StatsProps) {
   const cols = COLS[Math.min(Math.max(items.length, 1), 4)];
   return (
-    <section className={dark ? 'section on-dark ink grain' : 'section'}>
-      <div className="container-x relative">
-        {headline ? (
-          <SectionHeading eyebrow={eyebrow} title={headline} center className="max-w-2xl" />
-        ) : null}
-        <dl className={`grid gap-8 ${cols} ${headline ? 'mt-14' : ''}`} data-fx="stagger">
+    <section className={dark ? 'section on-dark ink' : 'section'}>
+      <div className="container-x">
+        {headline ? <SectionHeading title={headline} /> : null}
+        <dl className={`grid gap-x-8 gap-y-8 ${cols} ${headline ? 'mt-10' : ''}`}>
           {items.map((s) => (
-            <div key={s.label} className="text-center">
-              <dd className="font-heading text-5xl font-semibold tracking-tight md:text-6xl">
-                {s.value}
-              </dd>
-              <dt className="text-muted mt-3 text-sm uppercase tracking-[0.18em]">{s.label}</dt>
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className={`mt-2 ${dark ? 'text-paper/80' : 'text-muted'}`}>{s.label}</dt>
+              <dd className="font-heading text-4xl font-medium md:text-5xl">{s.value}</dd>
             </div>
           ))}
         </dl>

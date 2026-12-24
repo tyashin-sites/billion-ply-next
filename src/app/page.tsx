@@ -1,10 +1,11 @@
-import { GrainStrip, HomeWoodlark, Audiences } from '@/components/custom/Home';
+import { GrainStrip, HeroStrip, HomeWoodlark, Audiences } from '@/components/custom/Home';
+import { HomeHero } from '@/components/custom/HomeHero';
 import { RangeGroups } from '@/components/custom/Answers';
 import { copyMetadata } from '@/lib/seo';
-import { CtaBand, Faq, Hero, JsonLd, Story, Testimonials } from '@/components/kit';
-import type { CtaBandProps, HeroProps, StoryProps, TestimonialsProps } from '@/components/kit';
+import { CtaBand, Faq, JsonLd, Story, Testimonials } from '@/components/kit';
+import type { CtaBandProps, StoryProps, TestimonialsProps } from '@/components/kit';
 import { organizationLd, websiteLd, faqLd } from '@/lib/schema';
-import { HOME, PAGE_COPY } from '@/data/seo-content';
+import { HOME } from '@/data/seo-content';
 
 export const metadata = copyMetadata('/');
 
@@ -12,42 +13,27 @@ export default function Page() {
   return (
     <>
       <JsonLd nodes={[organizationLd("LocalBusiness"), websiteLd(), faqLd(HOME.faqs)]} />
-      <Hero {...({
-        variant: 'split',
-        compact: true,
-        eyebrow: HOME.eyebrow,
-        headline: PAGE_COPY['/'].h1,
-        answer: HOME.text,
-        primaryCta: { label: 'Explore products', href: '/products' },
-        secondaryCta: { label: 'Download catalogue', href: '/catalogues' },
-        links: HOME.categoryLinks,
-        image: {
-          src: '/images/mood/living-room.jpg',
-          alt: 'A living room with wood-veneered furniture',
-          brief: 'A living room with wood-veneered furniture',
-          aspect: 'landscape',
-        },
-        facts: HOME.trustLine,
-      } satisfies HeroProps)} />
-      <section className="section pt-0">
-        <div className="container-x max-w-3xl">
-          <h2 className="tt-2">{HOME.answerHeading}</h2>
-          <p className="mt-5 text-[1.125rem] leading-relaxed">{HOME.answer}</p>
+      <HomeHero />
+      <HeroStrip />
+      <section className="section">
+        <div className="container-x grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 className="tt-2 lg:col-span-4">{HOME.answerHeading}</h2>
+          <p className="text-[1.125rem] leading-relaxed lg:col-span-8">{HOME.answer}</p>
         </div>
       </section>
-      <RangeGroups eyebrow="The range" heading={HOME.rangeHeading} />
+      <RangeGroups heading={HOME.rangeHeading} />
       <HomeWoodlark />
       <GrainStrip />
       <Story {...({
         variant: 'split',
-        eyebrow: HOME.brandLine,
+        kicker: HOME.brandLine,
         headline: HOME.expertiseHeading,
         paragraphs: [HOME.brandSupport, HOME.expertise],
         image: {
           src: '/images/factory/factory-1.jpg',
           alt: 'Billionply warehouse with stacked boards',
           brief: 'Billionply warehouse with stacked boards',
-          aspect: 'wide',
+          aspect: 'landscape',
         },
         imageSide: 'left',
         link: { label: 'About Billionply', href: '/about' },
@@ -74,7 +60,7 @@ export default function Page() {
         ]
       } satisfies TestimonialsProps)} />
       <Audiences />
-      <Faq eyebrow="Common questions" headline="Good to know" items={HOME.faqs} />
+      <Faq headline="Good to know" items={HOME.faqs} />
       <CtaBand {...({
         "eyebrow": "Talk to Billionply",
         "headline": "Planning a project?",

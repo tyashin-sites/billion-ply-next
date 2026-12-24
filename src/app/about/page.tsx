@@ -16,20 +16,19 @@ export default function Page() {
       <Breadcrumbs items={CRUMBS} />
       <section className="section pb-0">
         <div className="container-x max-w-3xl">
-          <h1 className="tt-display reveal">{PAGE_COPY['/about'].h1}</h1>
-          <p className="eyebrow mt-6">{HOME.brandLine}</p>
+          <h1 className="tt-display">{PAGE_COPY['/about'].h1}</h1>
+          <p className="kicker mb-0 mt-5">{HOME.brandLine}</p>
           <p className="lead mt-3">{ABOUT_OPENING}</p>
         </div>
       </section>
       <section className="section pb-0">
-        <div className="container-x max-w-3xl">
-          <h2 className="tt-2">{ABOUT_LOCATION.heading}</h2>
-          <p className="mt-5 text-[1.125rem] leading-relaxed">{ABOUT_LOCATION.text}</p>
+        <div className="container-x grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 className="tt-2 lg:col-span-4">{ABOUT_LOCATION.heading}</h2>
+          <p className="text-[1.125rem] leading-relaxed lg:col-span-8">{ABOUT_LOCATION.text}</p>
         </div>
       </section>
       <Story {...({
         "variant": "split",
-        "eyebrow": "Since 1997",
         "headline": "A family craft, modern machines",
         "paragraphs": [
           "Billionply is a legacy built on the expertise of three generations of the Chhabra family, in plywood and veneer since 1997.",

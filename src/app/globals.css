@@ -1,85 +1,50 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
-/* Brand tokens — from docs/DESIGN-SPEC.md. These are the FALLBACK palette:
-   colours the customer sets in the Tyashin brand kit are laid over them at
-   runtime by <BrandKitStyle /> (src/lib/brand-kit.ts, specificity 0,2,1).
-   `html:root` still outranks the plain `:root{}` block the platform edge
-   injects, because that block fills unset slots with platform defaults. */
+/* Brand tokens (docs/DESIGN-SPEC.md, restyle of 24 Dec 2026): white and light
+   neutral grey, with Billionply green as the only accent. Declared on
+   `html:root` so they outrank the plain `:root{}` block the platform edge
+   injects. <BrandKitStyle /> lays only the customer's PRIMARY colour over
+   these (see src/components/kit/BrandKitStyle.tsx). */
 html:root {
   --brand-primary: #2F6B1E;
   --brand-primary-deep: color-mix(in oklab, #2F6B1E 82%, #14231B);
   --brand-primary-contrast: #FFFFFF;
-  --brand-accent: #B07A45;
-  --brand-accent-soft: color-mix(in oklab, #B07A45 68%, #ffffff);
+  /* One accent: the accent tokens resolve to the green. */
+  --brand-accent: var(--brand-primary);
+  --brand-accent-soft: #DDE5DA;
   --brand-ink: #14231B;
-  --brand-paper: #F8F5EF;
-  --brand-bg: #F8F5EF;
-  --brand-surface: color-mix(in oklab, #2F6B1E 5%, #F8F5EF);
+  --brand-paper: #FFFFFF;
+  --brand-bg: #FFFFFF;
+  --brand-surface: #F4F5F4;
   --brand-text: #14231B;
-  --brand-text-muted: color-mix(in srgb, #14231B 72%, #F8F5EF);
-  --brand-border: color-mix(in oklab, #14231B 12%, transparent);
+  --brand-text-muted: #4E5953;
+  --brand-border: #DFE2E0;
 
-  --brand-radius-sm: 0.5rem;
-  --brand-radius-md: 0.75rem;
-  --brand-radius-lg: 1.125rem;
+  --brand-radius-sm: 3px;
+  --brand-radius-md: 4px;
+  --brand-radius-lg: 4px;
   --brand-radius-full: 999px;
-  --brand-heading-font: var(--font-heading), serif;
-  --brand-body-font: var(--font-body), sans-serif;
-  --brand-mono-font: var(--font-mono), monospace;
+  --brand-heading-font: var(--font-heading), Georgia, serif;
+  --brand-body-font: var(--font-body), Arial, sans-serif;
+  --brand-mono-font: var(--font-body), Arial, sans-serif;
 
   --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-micro: 150ms;
-  --dur-ui: 300ms;
-  --dur-reveal: 600ms;
-  --dur-hero: 900ms;
-
-  --shadow-rest: 0 1px 2px color-mix(in oklab, #14231B 6%, transparent), 0 4px 16px color-mix(in oklab, #14231B 5%, transparent);
-  --shadow-hover: 0 2px 6px color-mix(in oklab, #14231B 6%, transparent), 0 12px 32px color-mix(in oklab, #B07A45 16%, transparent), 0 24px 64px color-mix(in oklab, #14231B 10%, transparent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --brand-bg: color-mix(in oklab, #14231B 88%, #000000);
-    --brand-surface: color-mix(in oklab, #14231B 70%, #000000);
-    --brand-ink: color-mix(in oklab, #14231B 60%, #000000);
-    --brand-text: color-mix(in oklab, #F8F5EF 94%, #14231B);
-    --brand-text-muted: color-mix(in oklab, #F8F5EF 66%, #14231B);
-    --brand-border: color-mix(in oklab, #F8F5EF 12%, transparent);
-    --brand-primary: #B07A45;
-    --brand-primary-deep: color-mix(in oklab, #B07A45 80%, #ffffff);
-    --brand-primary-contrast: #14231B;
-  }
-}
-:root[data-theme='dark'] {
-  --brand-bg: color-mix(in oklab, #14231B 88%, #000000);
-  --brand-surface: color-mix(in oklab, #14231B 70%, #000000);
-  --brand-ink: color-mix(in oklab, #14231B 60%, #000000);
-  --brand-text: color-mix(in oklab, #F8F5EF 94%, #14231B);
-  --brand-text-muted: color-mix(in oklab, #F8F5EF 66%, #14231B);
-  --brand-border: color-mix(in oklab, #F8F5EF 12%, transparent);
-  --brand-primary: #B07A45;
-  --brand-primary-deep: color-mix(in oklab, #B07A45 80%, #ffffff);
-  --brand-primary-contrast: #14231B;
+  --dur-ui: 250ms;
 }
 
 @layer base {
   html {
     scroll-behavior: auto;
     -webkit-font-smoothing: antialiased;
-    color-scheme: light dark;
-  }
-  html[data-theme='light'] {
     color-scheme: light;
-  }
-  html[data-theme='dark'] {
-    color-scheme: dark;
   }
   body {
     background: var(--brand-bg);
     color: var(--brand-text);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
   img,
   video {
@@ -90,12 +55,12 @@ html:root {
 
 /* Focus — unlayered so no utility can suppress it. */
 :focus-visible {
-  outline: 2px solid var(--brand-accent);
+  outline: 2px solid var(--brand-primary);
   outline-offset: 3px;
-  border-radius: var(--brand-radius-sm);
+  border-radius: 2px;
 }
 ::selection {
-  background: var(--brand-accent);
+  background: var(--brand-primary);
   color: var(--brand-primary-contrast);
 }
 
@@ -105,15 +70,13 @@ html:root {
     top: 0.75rem;
     left: 0.75rem;
     z-index: 100;
-    transform: translateY(-160%);
-    background: var(--brand-accent);
+    transform: translateY(-200%);
+    background: var(--brand-primary);
     color: var(--brand-primary-contrast);
     padding: 0.625rem 1.125rem;
-    border-radius: var(--brand-radius-full);
+    border-radius: 3px;
     font-weight: 600;
     font-size: 0.9rem;
-    box-shadow: var(--shadow-hover);
-    transition: transform var(--dur-ui) var(--ease-brand);
   }
   .skip-link:focus,
   .skip-link:focus-visible {
@@ -124,11 +87,11 @@ html:root {
   }
 
   .section {
-    padding-top: clamp(3.5rem, 6vw, 5.5rem);
-    padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    padding-top: clamp(2.75rem, 5vw, 4.5rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4.5rem);
   }
   .container-x {
-    max-width: 76rem;
+    max-width: 80rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -138,369 +101,188 @@ html:root {
     }
   }
 
-  /* Type — hierarchy by size and air; weight 500/600, never 700+. */
+  /* Type: Source Serif 4 (one weight, 500) for headings, Libre Franklin for
+     text. Hierarchy comes from size and space. */
   .tt-display {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 1.04;
-    font-size: clamp(2.5rem, 6vw, 4.75rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.06;
+    font-size: clamp(2.25rem, 4.6vw, 3.75rem);
     margin: 0;
     text-wrap: balance;
   }
   .tt-1 {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
-    letter-spacing: -0.028em;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     line-height: 1.1;
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-size: clamp(2rem, 3.8vw, 3rem);
     margin: 0;
     text-wrap: balance;
   }
   .tt-2 {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     line-height: 1.18;
-    font-size: clamp(1.5rem, 2.8vw, 2.125rem);
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
     margin: 0;
     text-wrap: balance;
   }
   .tt-3 {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-weight: 500;
     line-height: 1.25;
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-size: clamp(1.1875rem, 1.6vw, 1.375rem);
     margin: 0;
   }
   .lead {
-    font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+    font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
     line-height: 1.6;
     color: var(--brand-text-muted);
     max-width: 62ch;
   }
-  /* Header wordmark when the brand kit has no logo: the name in the display
-     face, spaced like a maker's mark (never a monogram square). */
   .brand-wordmark {
     font-family: var(--brand-heading-font);
-    font-size: 1.375rem;
+    font-size: 1.5rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
     line-height: 1;
     white-space: nowrap;
   }
 
-  .eyebrow {
-    font-family: var(--brand-heading-font);
+  /* A line of plain text above or below a heading that carries information
+     (a standard, a grade, a year). Never capitals, never spaced out. */
+  .kicker {
+    font-size: 1rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-size: 0.6875rem;
-    line-height: 1;
-    color: var(--brand-primary);
-    margin-bottom: 1.125rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
+    line-height: 1.4;
+    color: var(--brand-text-muted);
+    margin: 0 0 0.5rem;
   }
-  .eyebrow::before {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    flex: none;
-    background: linear-gradient(90deg, transparent, currentColor);
-    opacity: 0.8;
-  }
-  .eyebrow-center::after {
-    content: '';
-    width: 1.75rem;
-    height: 1px;
-    flex: none;
-    background: linear-gradient(90deg, currentColor, transparent);
-    opacity: 0.8;
-  }
-  .on-dark .eyebrow {
-    color: var(--brand-accent-soft);
+  .on-dark .kicker {
+    color: color-mix(in srgb, var(--brand-paper) 82%, transparent);
   }
   .tt-mono {
-    font-family: var(--brand-mono-font);
-    font-size: 0.8125rem;
-    line-height: 1.5;
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
   }
 
-  /* Hairline — the structural device; colour encodes role. */
-  .rule {
-    height: 1px;
-    width: 100%;
-    transform-origin: left center;
-    background: linear-gradient(
-      90deg,
-      var(--brand-primary),
-      color-mix(in oklab, var(--brand-primary) 25%, transparent) 60%,
-      transparent
-    );
-  }
-  .on-dark .rule {
-    background: linear-gradient(
-      90deg,
-      var(--brand-accent),
-      color-mix(in oklab, var(--brand-accent) 25%, transparent) 60%,
-      transparent
-    );
-  }
-
-  /* Surfaces */
+  /* Surfaces: a flat grey panel with small corners. No outline, no shadow. */
   .card {
     position: relative;
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--brand-surface) 60%, var(--brand-bg)) 0%,
-      var(--brand-bg) 7rem
-    );
-    border: 1px solid var(--brand-border);
-    border-radius: var(--brand-radius-lg);
-    box-shadow: var(--shadow-rest);
-    transition:
-      transform var(--dur-ui) var(--ease-brand),
-      border-color var(--dur-ui) var(--ease-brand),
-      box-shadow var(--dur-ui) var(--ease-brand);
+    background: var(--brand-surface);
+    border-radius: var(--brand-radius-md);
   }
-  .card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-hover);
-    border-color: color-mix(in oklab, var(--brand-accent) 45%, var(--brand-border));
+  .bg-surface .card {
+    background: var(--brand-bg);
+  }
+  a.card:hover .card-title,
+  .card a:hover .card-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .ink {
     background: var(--brand-ink);
     color: var(--brand-paper);
-    position: relative;
-    isolation: isolate;
   }
-  .ink::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        60% 50% at 80% 10%,
-        color-mix(in oklab, var(--brand-accent) 28%, transparent) 0%,
-        transparent 60%
-      ),
-      radial-gradient(
-        50% 60% at 10% 90%,
-        color-mix(in oklab, var(--brand-accent) 14%, transparent) 0%,
-        transparent 65%
-      );
-  }
-  .grain::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.06;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  .card.ink {
+    background: var(--brand-ink);
   }
 
-  /* Placeholder media — visibly a placeholder (facts rule), never a fake photo. */
+  /* An empty media slot: flat grey, never a fake photo. */
   .placeholder {
     position: relative;
     overflow: hidden;
-    border-radius: var(--brand-radius-lg);
-    background: linear-gradient(
-      135deg,
-      color-mix(in oklab, var(--brand-primary) 18%, var(--brand-surface)),
-      color-mix(in oklab, var(--brand-accent) 22%, var(--brand-surface)) 55%,
-      var(--brand-surface)
-    );
-    border: 1px solid color-mix(in oklab, var(--brand-primary) 14%, transparent);
-  }
-  /* A soft key light, not a "missing image" hatch: the panel reads as a
-     deliberate tonal plate until a real photo replaces it. */
-  .placeholder::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      120% 90% at 30% 20%,
-      color-mix(in oklab, var(--brand-surface) 70%, white) 0%,
-      transparent 60%
-    );
+    border-radius: var(--brand-radius-md);
+    background: var(--brand-surface);
   }
 
-  /* Buttons */
+  /* Buttons: small corners, flat. */
   .btn {
-    position: relative;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.875rem 1.5rem;
+    padding: 0.8125rem 1.375rem;
     font-weight: 600;
-    font-size: 0.95rem;
-    letter-spacing: 0.005em;
-    border-radius: var(--brand-radius-full);
+    font-size: 0.9375rem;
+    line-height: 1.2;
+    border-radius: 3px;
+    border: 1px solid transparent;
     white-space: nowrap;
     text-decoration: none;
     transition:
-      background-color var(--dur-micro) var(--ease-brand),
-      color var(--dur-micro) var(--ease-brand),
-      border-color var(--dur-micro) var(--ease-brand),
-      transform var(--dur-micro) var(--ease-brand),
-      box-shadow var(--dur-micro) var(--ease-brand);
+      background-color var(--dur-micro) ease,
+      color var(--dur-micro) ease,
+      border-color var(--dur-micro) ease;
   }
   .btn-primary {
     color: var(--brand-primary-contrast);
     background-color: var(--brand-primary);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 1px 2px color-mix(in oklab, var(--brand-ink) 25%, transparent);
-  }
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      105deg,
-      transparent 35%,
-      rgba(255, 255, 255, 0.28) 50%,
-      transparent 65%
-    );
-    transform: translateX(-120%);
   }
   .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-hover);
     background-color: var(--brand-primary-deep);
-  }
-  .btn-primary:hover::after {
-    transform: translateX(120%);
-    transition: transform var(--dur-reveal) var(--ease-brand);
   }
   .btn-ghost {
     background: transparent;
     color: var(--brand-text);
-    border: 1px solid color-mix(in oklab, var(--brand-text) 22%, transparent);
+    border-color: color-mix(in srgb, var(--brand-text) 45%, transparent);
   }
   .btn-ghost:hover {
-    background: color-mix(in oklab, var(--brand-accent) 8%, transparent);
-    border-color: color-mix(in oklab, var(--brand-accent) 50%, transparent);
-  }
-  .on-dark .btn-ghost {
-    color: var(--brand-paper);
-    border-color: color-mix(in oklab, var(--brand-paper) 30%, transparent);
-  }
-  .on-dark .btn-ghost:hover {
-    background: color-mix(in oklab, var(--brand-paper) 8%, transparent);
-    border-color: var(--brand-accent);
+    border-color: var(--brand-text);
+    background: var(--brand-surface);
   }
   .on-dark .btn-primary {
     color: var(--brand-ink);
-    background-color: var(--brand-accent);
+    background-color: #fff;
   }
   .on-dark .btn-primary:hover {
-    background-color: color-mix(in oklab, var(--brand-accent) 85%, var(--brand-paper));
+    background-color: var(--brand-accent-soft);
+  }
+  .on-dark .btn-ghost {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.75);
+  }
+  .on-dark .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.12);
+    border-color: #fff;
   }
 
-  /* Header — bar height constant (CLS law). */
-  .site-header {
-    transition:
-      box-shadow var(--dur-ui) var(--ease-brand),
-      background-color var(--dur-ui) var(--ease-brand);
+  /* Text link with an underline (replaces "label + arrow" links). */
+  .text-link {
+    color: var(--brand-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
   }
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+  .on-dark .text-link {
+    color: #fff;
+  }
+
+  /* Plain lists (no tick icons, no numbers). */
+  .plain-list {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .plain-list > li + li {
+    margin-top: 0.5rem;
+  }
+  .plain-list > li::marker {
+    color: var(--brand-primary);
+  }
+
+  /* Header: bar height constant (CLS law). */
   .header-bar {
     height: 72px;
   }
-  .nav-link {
-    position: relative;
-  }
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -6px;
-    height: 1px;
-    background: var(--brand-accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform var(--dur-ui) var(--ease-brand);
-  }
-  .nav-link:hover::after,
-  .nav-link[aria-current='page']::after {
-    transform: scaleX(1);
-  }
-
-  /* Entrance + scroll reveal (CSS first paint; IntersectionObserver adds `.is-in`) */
-  @keyframes heroIn {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .reveal {
-    animation: heroIn 0.7s var(--ease-brand) both;
-  }
-  [data-fx='rise'] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition:
-      opacity var(--dur-reveal) var(--ease-brand),
-      transform var(--dur-reveal) var(--ease-brand);
-  }
-  [data-fx='rise'].is-in {
-    opacity: 1;
-    transform: none;
-  }
-  [data-fx='draw'] {
-    transform: scaleX(0);
-    transition: transform var(--dur-hero) var(--ease-brand);
-  }
-  [data-fx='draw'].is-in {
-    transform: scaleX(1);
-  }
-  [data-fx='stagger'] > * {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity var(--dur-reveal) var(--ease-brand),
-      transform var(--dur-reveal) var(--ease-brand);
-  }
-  [data-fx='stagger'].is-in > * {
-    opacity: 1;
-    transform: none;
-  }
-  [data-fx='stagger'].is-in > :nth-child(2) {
-    transition-delay: 70ms;
-  }
-  [data-fx='stagger'].is-in > :nth-child(3) {
-    transition-delay: 140ms;
-  }
-  [data-fx='stagger'].is-in > :nth-child(4) {
-    transition-delay: 210ms;
-  }
-  [data-fx='stagger'].is-in > :nth-child(5) {
-    transition-delay: 280ms;
-  }
-  [data-fx='stagger'].is-in > :nth-child(n + 6) {
-    transition-delay: 350ms;
-  }
-  html.no-fx [data-fx],
-  html.no-fx [data-fx='stagger'] > * {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .nav-link:hover,
+  .nav-link[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
   }
 
   /* Prose (legal + long-form) */
@@ -512,15 +294,14 @@ html:root {
   }
   .prose-site h2 {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
-    letter-spacing: -0.015em;
+    font-weight: 500;
     font-size: 1.5rem;
     line-height: 1.25;
     margin-top: 2.2em;
   }
   .prose-site h3 {
     font-family: var(--brand-heading-font);
-    font-weight: 600;
+    font-weight: 500;
     font-size: 1.2rem;
     line-height: 1.3;
     margin-top: 1.8em;
@@ -552,35 +333,13 @@ html:root {
     font-weight: 600;
   }
 
-  .scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 2px;
-    width: 100%;
-    background: var(--brand-accent);
-    transform-origin: left;
-    transform: scaleX(0);
-    z-index: 60;
-    pointer-events: none;
-  }
-  @supports (animation-timeline: scroll()) {
-    .scroll-progress {
-      animation: progress linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes progress {
-      from {
-        transform: scaleX(0);
-      }
-      to {
-        transform: scaleX(1);
-      }
-    }
+  .model3d-frame {
+    background: var(--brand-surface);
+    border-radius: var(--brand-radius-md);
   }
 }
 
-/* Reduced motion — global kill switch every effect obeys. */
+/* Reduced motion: global kill switch. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -590,146 +349,284 @@ html:root {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
-    animation: none;
-  }
-  [data-fx],
-  [data-fx='stagger'] > * {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .scroll-progress {
-    display: none;
-  }
 }
 
-/* ── Luxury design style (brand kit designStyle = 'luxury') ──────────────
-   Set on <html data-style="luxury"> by the renderer. Editorial, quiet,
-   generous: square text-link CTAs instead of pills, no gradient glows or
-   shine, more air between sections, shorter and softer motion. Colour,
-   type and radius still come from the brand kit. Transform/opacity only
-   (LCP/CLS laws); every motion stops under prefers-reduced-motion. */
-@layer components {
-  html[data-style='luxury'] .section {
-    padding-top: clamp(6rem, 12vw, 11rem);
-    padding-bottom: clamp(6rem, 12vw, 11rem);
-  }
-  html[data-style='luxury'] .btn {
-    border-radius: 0;
-    padding: 1rem 1.75rem;
-    font-weight: 500;
-    font-size: 0.78rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    box-shadow: none;
-  }
-  html[data-style='luxury'] .btn-primary::after {
-    display: none;
-  }
-  html[data-style='luxury'] .btn-primary:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  html[data-style='luxury'] .btn-ghost {
-    border-color: transparent;
-    padding-inline: 0.25rem;
-    background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
-  }
-  html[data-style='luxury'] .btn-ghost:hover {
-    background: linear-gradient(var(--brand-accent), var(--brand-accent)) left bottom / 100% 1px
-      no-repeat;
-  }
-  html[data-style='luxury'] .ink::before,
-  html[data-style='luxury'] .grain::after {
-    display: none;
-  }
-  html[data-style='luxury'] .placeholder,
-  html[data-style='luxury'] .media-frame {
-    border-radius: 0;
-  }
-  html[data-style='luxury'] .eyebrow {
-    letter-spacing: 0.24em;
-  }
-  /* Phones: long eyebrows (home hero) wrap; keep the last word off its own line. */
-  @media (max-width: 639px) {
-    .eyebrow,
-    html[data-style='luxury'] .eyebrow {
-      letter-spacing: 0.12em;
-      line-height: 1.5;
-      text-wrap: balance;
-    }
-  }
-  html[data-style='luxury'] .reveal {
-    animation-duration: 1.1s;
-  }
-  html[data-style='luxury'] [data-fx='rise'] {
-    transform: translateY(8px);
-  }
-  html[data-style='luxury'] .scroll-progress {
-    display: none;
-  }
-
-  /* Immersive hero: the bottom scrim keeps light text at AA on any photo. */
-  .hero-immersive {
-    color: var(--brand-paper);
-  }
-  .hero-immersive-scrim {
-    background: linear-gradient(
-      to top,
-      color-mix(in oklab, var(--brand-ink) 86%, transparent) 0%,
-      color-mix(in oklab, var(--brand-ink) 62%, transparent) 45%,
-      color-mix(in oklab, var(--brand-ink) 18%, transparent) 80%,
-      transparent 100%
-    );
-  }
-  .hero-immersive .eyebrow {
-    color: color-mix(in oklab, var(--brand-paper) 88%, var(--brand-accent));
-  }
-  .hero-immersive .lead {
-    color: color-mix(in oklab, var(--brand-paper) 86%, transparent);
-  }
+/* ---- Product visualisations --------------------------------------------- */
+/* Every supplied render carries this note (they are AI visualisations, not
+   photos of completed work). */
+.viz {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--brand-surface);
+}
+.viz img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.viz-note {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #fff;
+  background: rgb(9 14 11 / 0.62);
+  border-bottom-right-radius: 3px;
 }
 
-@layer components {
-  .model3d-frame {
-    background: color-mix(in oklab, var(--brand-surface) 80%, var(--brand-background));
-    border-radius: var(--brand-radius-lg);
-  }
-  html[data-style='luxury'] .model3d-frame {
-    border-radius: 0;
-  }
+/* ---- Home hero (approved prototype) -------------------------------------- */
+.home-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #14231B;
+  color: #fff;
 }
-
-/* ---- Billionply custom sections ---------------------------------------- */
-/* Grain strip (home): real veneer swatches drifting by, waking to colour on
-   hover. Transform-only; stopped under reduced motion. */
-.grain-marquee {
-  display: flex;
-  width: max-content;
-  animation: bp-marquee 60s linear infinite;
+.hh-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1s, visibility 1s;
 }
-.grain-marquee:hover {
-  animation-play-state: paused;
+.hh-slide.on {
+  opacity: 1;
+  visibility: visible;
 }
-.grain-marquee img {
-  filter: grayscale(0.55) saturate(0.8);
-  transition: filter 600ms ease, transform 600ms ease;
+.hh-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--d, 60% 50%);
+  transform: scale(1);
+  transition: transform 9s linear;
 }
-.grain-marquee figure:hover img {
-  filter: none;
+.home-hero.playing .hh-slide.on img {
   transform: scale(1.04);
 }
-@keyframes bp-marquee {
-  to {
-    transform: translateX(-50%);
+.hh-slide::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 14, 11, var(--l, 0.72)) 0%, rgba(9, 14, 11, calc(var(--l, 0.72) * 0.62)) 36%, rgba(9, 14, 11, 0) 64%),
+    linear-gradient(0deg, rgba(9, 14, 11, 0.5), rgba(9, 14, 11, 0) 36%),
+    linear-gradient(180deg, rgba(9, 14, 11, 0.5), rgba(9, 14, 11, 0) 18%);
+}
+.hh-copy {
+  position: absolute;
+  z-index: 2;
+  left: 5vw;
+  bottom: 19vh;
+  width: min(560px, 90vw);
+}
+.hh-label {
+  font-family: var(--brand-body-font);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 10px;
+  color: #fff;
+}
+.hh-head {
+  font-family: var(--brand-heading-font);
+  font-weight: 500;
+  font-size: clamp(38px, 4.9vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  text-wrap: balance;
+}
+.hh-txt {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 0 24px;
+  max-width: 46ch;
+  color: #f1f1ee;
+}
+.hh-btn {
+  display: inline-block;
+  padding: 14px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  border-radius: 3px;
+  text-decoration: none;
+  margin: 0 10px 8px 0;
+  border: 1px solid transparent;
+}
+.hh-b1 {
+  background: #fff;
+  color: #14231B;
+}
+.hh-b1:hover {
+  background: #e6ebe4;
+}
+.hh-b2 {
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #fff;
+}
+.hh-b2:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.hh-ctrl {
+  position: absolute;
+  z-index: 5;
+  left: 5vw;
+  /* Clear of the floating WhatsApp button. */
+  right: max(5vw, 104px);
+  bottom: 4.5vh;
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+}
+.hh-ctrl button {
+  flex: 1;
+  background: none;
+  border: 0;
+  border-top: 2px solid rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.85);
+  text-align: left;
+  padding: 11px 0 0;
+  font: 500 14px var(--brand-body-font);
+  cursor: pointer;
+}
+.hh-ctrl button[aria-current='true'] {
+  border-color: #fff;
+  color: #fff;
+}
+.hh-ctrl .hh-pause {
+  flex: 0 0 auto;
+  border: 0;
+  min-width: 54px;
+  text-align: right;
+}
+.hh-viz-note {
+  position: absolute;
+  z-index: 4;
+  right: max(5vw, 104px);
+  bottom: calc(4.5vh + 46px);
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+.home-hero :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .hh-slide img {
+    object-position: var(--m, 75% 50%);
+    height: var(--mh, 100%);
+  }
+  .hh-slide::after {
+    background:
+      linear-gradient(0deg, rgba(9, 14, 11, 0.92) 0%, rgba(9, 14, 11, 0.74) 42%, rgba(9, 14, 11, 0) 66%),
+      linear-gradient(180deg, rgba(9, 14, 11, 0.5), rgba(9, 14, 11, 0) 18%);
+  }
+  .hh-copy {
+    bottom: 88px;
+    left: 20px;
+    width: calc(100vw - 40px);
+  }
+  .hh-txt {
+    font-size: 16px;
+    margin-bottom: 18px;
+  }
+  .hh-head {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+  .hh-ctrl {
+    left: 20px;
+    right: 92px;
+    bottom: 26px;
+    gap: 8px;
+  }
+  .hh-ctrl button:not(.hh-pause) {
+    font-size: 0;
+    height: 26px;
+  }
+  .hh-viz-note {
+    right: 20px;
+    top: 84px;
+    bottom: auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .grain-marquee {
-    animation: none;
+  .hh-slide,
+  .hh-slide img {
+    transition: none;
+  }
+  .home-hero.playing .hh-slide.on img {
+    transform: none;
   }
 }
 
+/* ---- Header over the home hero ------------------------------------------- */
+/* Transparent while the hero is under it, solid after scrolling (the
+   `is-solid` class is set by HeaderScroll) and on every other page. Pure CSS
+   for the first paint, so there is no flash before the script runs. */
+.site-header {
+  background: var(--brand-bg);
+  border-bottom: 1px solid var(--brand-border);
+  transition: background-color var(--dur-ui) ease, border-color var(--dur-ui) ease;
+}
+.site-header .logo-on-dark {
+  display: none;
+}
+body:has(.home-hero) .site-header {
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+body:has(.home-hero) .site-header:not(.is-solid) {
+  background: transparent;
+  border-bottom-color: transparent;
+  color: #fff;
+}
+body:has(.home-hero) .site-header:not(.is-solid) .nav-top,
+body:has(.home-hero) .site-header:not(.is-solid) .nav-toggle {
+  color: #fff;
+}
+body:has(.home-hero) .site-header:not(.is-solid) .nav-toggle {
+  border-color: rgb(255 255 255 / 0.7);
+}
+body:has(.home-hero) .site-header:not(.is-solid) .logo-on-light {
+  display: none;
+}
+body:has(.home-hero) .site-header:not(.is-solid) .logo-on-dark {
+  display: block;
+}
+body:has(.home-hero) .site-header:not(.is-solid) .header-cta {
+  background: #fff;
+  color: #14231B;
+}
+
+/* Testimonials: one large quote at a time, scrolled sideways. */
+.quote-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.quote-track::-webkit-scrollbar {
+  display: none;
+}
+.quote-track > * {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+/* ---- Billionply custom sections ---------------------------------------- */
 /* Header logo larger than the kit default (requester feedback, issue 100):
    the client's mark is a wide wordmark with a small tagline under it. The
    bar height stays 72px (CLS law); only the image grows inside it. */
@@ -748,36 +645,22 @@ html:root {
    used to shrink and centre the whole container, so titles started ~110px
    right of the breadcrumb and body. The container keeps its full width; its
    children take the narrow measure. Unlayered, so it beats the utility. */
-.container-x.max-w-3xl {
-  max-width: 76rem;
+.container-x.max-w-3xl,
+.container-x.max-w-2xl,
+.container-x.max-w-4xl {
+  max-width: 80rem;
+}
+.container-x.max-w-2xl > * {
+  max-width: 42rem;
+}
+.container-x.max-w-4xl > * {
+  max-width: 56rem;
 }
 .container-x.max-w-3xl > * {
   max-width: 48rem;
 }
 .container-x.max-w-3xl.text-center > * {
   margin-inline: auto;
-}
-
-/* Compact split hero (home). Unlayered so it wins over .section, the
-   luxury style and the Tailwind spacing utilities on the hero parts. */
-.section.hero-compact {
-  padding-top: clamp(1.5rem, 2.6vw, 2.5rem);
-}
-.hero-compact .tt-display {
-  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
-}
-.hero-compact .hero-answer {
-  margin-top: 1rem;
-  font-size: clamp(1rem, 1.15vw, 1.0625rem);
-}
-.hero-compact .hero-ctas {
-  margin-top: 1.5rem;
-}
-.hero-compact .hero-links {
-  margin-top: 1.25rem;
-}
-.hero-compact .hero-facts {
-  margin-top: 1.25rem;
 }
 
 /* Events: justified photo rows (each row full width, one height per row,
@@ -857,7 +740,7 @@ html:root {
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  border-radius: 999px;
+  border-radius: 3px;
   background: rgb(255 255 255 / 0.12);
   color: #fff;
   transition: background 0.2s;

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Download, FileText } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { BRAND } from '@/config/site';
 import { getProduct, products, useGroups } from '@/data/products';
 import { catalogueList } from '@/data/catalogues';
@@ -41,7 +41,7 @@ export function CompareTable() {
   return (
     <section className="section">
       <div className="container-x">
-        <div className="border-border hidden overflow-x-auto rounded-lg border md:block">
+        <div className="border-border hidden overflow-x-auto rounded-md border md:block">
           <table className="w-full min-w-[1120px] text-left text-[15px]">
             <caption className="sr-only">Billionply product comparison</caption>
             <thead className="bg-surface">
@@ -91,19 +91,20 @@ export function ProductGuide() {
   return (
     <section className="section">
       <div className="container-x">
-        <nav aria-label="Jump to a job" className="mb-4 flex flex-wrap gap-2">
-          {useGroups.map((g) => (
-            <a key={g.id} href={`#${g.id}`} className="btn btn-ghost">{g.title}</a>
-          ))}
+        <nav aria-label="Jump to a job" className="mb-2">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {useGroups.map((g) => (
+              <li key={g.id}><a href={`#${g.id}`} className="text-link">{g.title}</a></li>
+            ))}
+          </ul>
         </nav>
-        {useGroups.map((g, gi) => (
-          <div key={g.id} id={g.id} className="border-border grid scroll-mt-28 gap-8 border-b py-12 last:border-b-0 lg:grid-cols-12">
+        {useGroups.map((g) => (
+          <div key={g.id} id={g.id} className="border-border grid scroll-mt-28 gap-8 border-b py-10 last:border-b-0 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <p className="eyebrow">0{gi + 1}</p>
               <h2 className="tt-2">{g.title}</h2>
               <p className="lead mt-4">{g.lead}</p>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8" data-fx="stagger">
+            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
               {Object.entries(g.why ?? {}).map(([slug, why]) => {
                 const p = getProduct(slug);
                 if (!p) return null;
@@ -111,14 +112,11 @@ export function ProductGuide() {
                   <li key={slug}>
                     <Link href={`/products/${p.slug}`} className="card flex h-full gap-4 overflow-hidden p-4">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.image} alt={p.imageAlt} width={96} height={96} loading="lazy" decoding="async" className="h-24 w-24 shrink-0 rounded-md object-cover" />
+                      <img src={p.image} alt={p.imageAlt} width={96} height={96} loading="lazy" decoding="async" className="h-24 w-24 shrink-0 rounded-sm object-cover" />
                       <span>
-                        <span className="font-heading block text-lg">{p.name}</span>
+                        <span className="font-heading card-title block text-lg">{p.name}</span>
                         {p.standard ? <span className="text-muted block text-xs">{p.standard}</span> : null}
                         <span className="text-muted mt-1.5 block text-sm">{why}</span>
-                        <span className="text-primary mt-2 inline-flex items-center gap-1 text-xs font-semibold">
-                          View <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-                        </span>
                       </span>
                     </Link>
                   </li>
@@ -127,7 +125,7 @@ export function ProductGuide() {
             </ul>
           </div>
         ))}
-        <p className="py-6 text-center">
+        <p className="py-6">
           <Link href="/compare" className="btn btn-ghost">See the full comparison table</Link>
         </p>
       </div>
@@ -138,11 +136,10 @@ export function ProductGuide() {
 export function CatalogueList() {
   return (
     <section className="section">
-      <ul className="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-fx="stagger">
+      <ul className="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {catalogueList.map((c) => (
           <li key={c.key} className="card flex flex-col p-7">
-            <FileText className="text-accent h-8 w-8" aria-hidden />
-            <h2 className="tt-3 mt-5">{c.title}</h2>
+            <h2 className="tt-3">{c.title}</h2>
             <p className="text-muted mt-2 flex-1 text-[15px]">{c.description}</p>
             <p className="text-muted mt-4 text-xs">{c.sizeLabel}</p>
             <TrackedLink href={c.href} event="catalogue_download" props={{ catalogue: c.key, location: 'catalogues-page' }} className="btn btn-primary mt-5 justify-self-start">
@@ -154,7 +151,7 @@ export function CatalogueList() {
           <TrackedLink href={BRAND.woodlark.url} event="woodlark_click" props={{ location: 'catalogues-page' }} className="flex h-full flex-col">
             <span className="tt-3">Premium Hybrid Veneer by Woodlark</span>
             <span className="text-paper/75 mt-2 flex-1 text-[15px]">The hybrid veneer catalogue is on the Woodlark site.</span>
-            <span className="mt-5 text-sm font-semibold">Visit woodlarkveneer.com</span>
+            <span className="text-link mt-5 text-sm">Visit woodlarkveneer.com</span>
           </TrackedLink>
         </li>
       </ul>

@@ -71,7 +71,7 @@ export function Contact({
           <ContactRows rows={rows} />
         </div>
         {map ? (
-          <div className="lg:col-span-7" data-fx="rise">
+          <div className="lg:col-span-7">
             <iframe
               title={`Map showing ${FULL_ADDRESS}`}
               src={map}
@@ -88,14 +88,11 @@ export function Contact({
 
 function ContactRows({ rows }: { rows: Row[] }) {
   return (
-    <ul className="mt-10 space-y-6" data-fx="stagger">
+    <ul className="mt-10 space-y-6">
       {rows.map((r) => (
         <li key={r.label} className="flex gap-4">
-          <span className="bg-primary/10 text-primary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
-            <r.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-          </span>
           <div>
-            <p className="text-muted text-xs uppercase tracking-[0.18em]">{r.label}</p>
+            <p className="text-muted text-sm">{r.label}</p>
             {r.href ? (
               <a
                 href={r.href}
@@ -150,7 +147,7 @@ function ContactWithForm({
           <SectionHeading eyebrow={eyebrow} title={headline} lead={body} as={headingLevel} />
           <ContactRows rows={rows} />
         </div>
-        <div className="lg:col-span-7" data-fx="rise">
+        <div className="lg:col-span-7">
           <LeadForm
             apiUrl={process.env.TYASHIN_API_URL || TYASHIN_API_ORIGIN}
             apiKey={process.env.TYASHIN_API_KEY ?? ''}

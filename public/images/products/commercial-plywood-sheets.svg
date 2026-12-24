@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 630" width="900" height="630" role="img" aria-labelledby="t d">
 <title id="t">Billionply commercial plywood thicknesses</title>
 <desc id="d">Drawing of six stacked plywood sheets labelled 6, 8, 12, 16, 18 and 25 mm.</desc>
-<rect width="900" height="630" fill="#F8F5EF"/>
+<rect width="900" height="630" fill="#F4F5F4"/>
 <g transform="translate(60,-45)">
 <ellipse cx="290" cy="582" rx="260" ry="22" fill="#14231B" opacity="0.08"/>
 <polygon points="60,482.0 440,482.0 550,426.0 170,426.0" fill="#D9B48A" stroke="#C99B6B" stroke-width="1"/>

@@ -36,13 +36,6 @@ export interface Product {
   standard: string | null;
   image: string;
   imageAlt: string;
-  /**
-   * In-use (lifestyle) shot for the page hero. Mood only: never captioned or
-   * described as a Billionply project. When set, the product shot (`image`)
-   * moves lower down the page.
-   */
-  heroImage?: string;
-  heroImageAlt?: string;
   /** One line for cards (from the current home page). */
   cardLine: string;
   /** Meta description (≤160 chars). */
@@ -166,8 +159,6 @@ export const products: Product[] = [
     standard: 'IS 1328',
     image: '/images/products/decorative-veneer.jpg',
     imageAlt: 'Fan of Billionply decorative veneer leaves in light and dark woods',
-    heroImage: '/images/mood/living-room.jpg',
-    heroImageAlt: 'A wood-veneered sideboard and chair in a bright living room',
     cardLine: 'Natural wood veneers for furniture, walls and doors, up to 10 ft tall.',
     metaDescription:
       'Billionply decorative veneer (IS 1328): natural, recon, teak, exotic, metallic, open-grain and rustic ranges, with a 10 ft height option. Download the catalogue.',
@@ -212,8 +203,6 @@ export const products: Product[] = [
     standard: 'IS 710',
     image: '/images/products/marine-plywood.jpg',
     imageAlt: 'Billionply marine plywood sheet with IS 710 face stamps',
-    heroImage: '/images/mood/kitchen.jpg',
-    heroImageAlt: 'A modern kitchen with wood-finish cabinets and a dining table',
     cardLine: 'BWP-bonded hardwood plywood for kitchens, bathrooms and coastal areas.',
     metaDescription:
       'Billionply marine plywood (IS 710): hardwood core bonded with BWP resin, resistant to water, warping, delamination and fungus. Available in 10 ft sizes.',
