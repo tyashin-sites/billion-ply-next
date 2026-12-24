@@ -141,15 +141,53 @@ export function ProductFaq({ slug }: { slug: string }) {
   return <Faq headline="Frequently asked questions" items={a.faqs} />;
 }
 
-function RangeCard({ slug }: { slug: string }) {
+/**
+ * How a group's cards sit, so no row is left half empty (issue 100):
+ * one product is a single wide picture; two or four sit two by two; three
+ * sit three across; five are two wide over three. On a phone the first card
+ * of an odd group takes the full width.
+ */
+export function rangeLayout(count: number): { grid: string; item: (i: number) => string; frame: (i: number) => string; sizes: (i: number) => string } {
+  const HALF = '(min-width: 1024px) 30vw, 46vw';
+  const THIRD = '(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 46vw';
+  const FULL = '(min-width: 1024px) 62vw, 100vw';
+  if (count === 1) {
+    return { grid: 'grid-cols-1', item: () => '', frame: () => 'aspect-[16/9] lg:aspect-[21/9]', sizes: () => FULL };
+  }
+  if (count === 3) {
+    return {
+      grid: 'grid-cols-2 sm:grid-cols-3',
+      item: (i) => (i === 0 ? 'col-span-2 sm:col-span-1' : ''),
+      frame: (i) => (i === 0 ? 'aspect-[16/9] sm:aspect-[3/2]' : 'aspect-[3/2]'),
+      sizes: (i) => (i === 0 ? '(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 100vw' : THIRD),
+    };
+  }
+  if (count === 5) {
+    return {
+      grid: 'grid-cols-2 sm:grid-cols-6',
+      item: (i) => (i === 0 ? 'col-span-2 sm:col-span-3' : i === 1 ? 'sm:col-span-3' : 'sm:col-span-2'),
+      frame: (i) => (i === 0 ? 'aspect-[16/9] sm:aspect-[3/2]' : 'aspect-[3/2]'),
+      sizes: (i) => (i === 0 ? '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw' : i === 1 ? HALF : THIRD),
+    };
+  }
+  // Two, four, six…: two by two. Any other odd count: first card full width.
+  return {
+    grid: 'grid-cols-2',
+    item: (i) => (count % 2 === 1 && i === 0 ? 'col-span-2' : ''),
+    frame: (i) => (count % 2 === 1 && i === 0 ? 'aspect-[16/9] lg:aspect-[21/9]' : 'aspect-[3/2]'),
+    sizes: (i) => (count % 2 === 1 && i === 0 ? FULL : HALF),
+  };
+}
+
+function RangeCard({ slug, frame = 'aspect-[3/2]', sizes = '(min-width: 1024px) 30vw, 46vw' }: { slug: string; frame?: string; sizes?: string }) {
   const it = rangeItem(slug);
   return (
     <Link href={`/products/${slug}`} className="group block">
       {it.viz ? (
-        <Viz name={it.viz} sizes="(min-width: 1280px) 22vw, 45vw" className="aspect-[3/2] rounded-md" />
+        <Viz name={it.viz} sizes={sizes} className={`${frame} rounded-md`} />
       ) : it.image ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={it.image} alt={it.imageAlt ?? ''} width={900} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-md object-cover" />
+        <img src={it.image} alt={it.imageAlt ?? ''} width={900} height={600} loading="lazy" decoding="async" className={`${frame} w-full rounded-md object-cover`} />
       ) : null}
       <span className="tt-3 mt-3 block underline-offset-4 group-hover:underline">{it.name}</span>
       <span className="text-muted mt-1 block text-[15px]">{it.cardLine}</span>
@@ -157,11 +195,11 @@ function RangeCard({ slug }: { slug: string }) {
   );
 }
 
-function WoodlarkRangeCard() {
+function WoodlarkRangeCard({ frame = 'aspect-[3/2]' }: { frame?: string }) {
   return (
     <TrackedLink href={BRAND.woodlark.url} event="woodlark_click" props={{ location: 'products-hierarchy' }} className="group block">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/veneers/hybrid-woodlark.jpg" alt="Woodlark premium hybrid veneer surface" width={900} height={600} loading="lazy" decoding="async" className="aspect-[3/2] w-full rounded-md object-cover" />
+      <img src="/images/veneers/hybrid-woodlark.jpg" alt="Woodlark premium hybrid veneer surface" width={900} height={600} loading="lazy" decoding="async" className={`${frame} w-full rounded-md object-cover`} />
       <span className="tt-3 mt-3 block underline-offset-4 group-hover:underline">Hybrid Veneer by Woodlark</span>
       <span className="text-muted mt-1 block text-[15px]">Premium hybrid veneer, at woodlarkveneer.com (opens the Woodlark site).</span>
     </TrackedLink>
@@ -179,26 +217,29 @@ export function RangeGroups({ heading, groups = RANGE_GROUPS }: { heading?: stri
       <div className="container-x">
         {heading ? <SectionHeading title={heading} className="max-w-3xl" /> : null}
         <div className={`divide-border divide-y ${heading ? 'border-border mt-8 border-t' : ''}`}>
-          {groups.map((g) => (
-            <div key={g.title} className="grid gap-6 py-10 first:pt-8 lg:grid-cols-12 lg:gap-12">
-              <div className="self-start lg:sticky lg:top-24 lg:col-span-4">
-                <h3 className="tt-3">{g.title}</h3>
-                <p className="text-muted mt-2">{g.text}</p>
+          {groups.map((g) => {
+            const lay = rangeLayout(g.slugs.length + (g.woodlark ? 1 : 0));
+            return (
+              <div key={g.title} className="grid gap-6 py-10 first:pt-8 lg:grid-cols-12 lg:gap-12">
+                <div className="self-start lg:sticky lg:top-24 lg:col-span-4">
+                  <h3 className="tt-3">{g.title}</h3>
+                  <p className="text-muted mt-2">{g.text}</p>
+                </div>
+                <ul className={`grid gap-x-4 gap-y-7 sm:gap-x-5 lg:col-span-8 ${lay.grid}`}>
+                  {g.slugs.map((slug, i) => (
+                    <li key={slug} className={lay.item(i)}>
+                      <RangeCard slug={slug} frame={lay.frame(i)} sizes={lay.sizes(i)} />
+                    </li>
+                  ))}
+                  {g.woodlark ? (
+                    <li className={lay.item(g.slugs.length)}>
+                      <WoodlarkRangeCard frame={lay.frame(g.slugs.length)} />
+                    </li>
+                  ) : null}
+                </ul>
               </div>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-7 sm:gap-x-5 xl:grid-cols-3 lg:col-span-8">
-                {g.slugs.map((slug) => (
-                  <li key={slug}>
-                    <RangeCard slug={slug} />
-                  </li>
-                ))}
-                {g.woodlark ? (
-                  <li>
-                    <WoodlarkRangeCard />
-                  </li>
-                ) : null}
-              </ul>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
