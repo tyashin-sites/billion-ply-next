@@ -292,7 +292,7 @@ export function ProductHero({ slug, eyebrow }: { slug: string; title?: string; e
       answer={answer}
       sub={answer ? undefined : p.cardLine}
       image={{ src: p.image, alt: p.imageAlt, brief: p.imageAlt, aspect: p.image.endsWith('flexible-plywood.jpg') ? 'square' : 'landscape' }}
-      band={viz ? <Viz name={viz} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[21/9]" /> : undefined}
+      band={viz ? <Viz name={viz} priority sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[4/3]" /> : undefined}
     />
   );
 }

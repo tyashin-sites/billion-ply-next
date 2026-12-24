@@ -71,7 +71,7 @@ export function RangePageView({ slug, eyebrow }: { slug: string; eyebrow?: strin
         answer={answer.shortAnswer}
         sub={r.intro}
         image={heroImage ? { src: heroImage.src, alt: heroImage.alt, brief: heroImage.alt, aspect: 'landscape' } : undefined}
-        band={viz?.hero ? <Viz name={viz.hero} priority sizes="(min-width: 1280px) 1200px, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[21/9]" /> : undefined}
+        band={viz?.hero ? <Viz name={viz.hero} priority sizes="(min-width: 1280px) 700px, (min-width: 1024px) 56vw, 100vw" className="aspect-[16/9] rounded-md lg:aspect-[4/3]" /> : undefined}
       />
       <section className="pb-2 pt-6">
         <div className="container-x flex flex-wrap gap-3">
